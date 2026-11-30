@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# jstours-next
 
-## Getting Started
+Website for **J.S. Tours & Travels** (Haj, Umrah & Ziarath), Bangalore: premium Hajj 2027 packages, live at [jstours.com](https://www.jstours.com).
 
-First, run the development server:
+Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and TypeScript. Every page is statically prerendered.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # add your Resend API key
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build && npm run start` runs the production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | File |
+| --- | --- |
+| Company details, phone numbers, WhatsApp, navigation | `src/lib/site.ts` |
+| Hajj packages, itineraries, hotels, inclusions, notes | `src/lib/packages.ts` |
+| FAQs | `src/lib/faqs.ts` |
+| Colours, fonts and design utilities | `src/app/globals.css` |
+| Request Quotation popup | `src/components/quote.tsx` |
+| Quotation emails (sent with Resend) | `src/app/actions/quote.ts`, `src/lib/email.ts` |
+| Images | `public/images/` |
 
-## Learn More
+Prices are intentionally not shown on the site. Visitors use **Request Quotation** (name, email, phone). The pilgrim receives the package details by email and the team receives the lead.
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `.env.example`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `RESEND_API_KEY`: API key from [resend.com](https://resend.com). Without it, leads are only logged to the server console (and the form shows an error in production).
+- `QUOTE_FROM_EMAIL`: sender address on a domain verified in Resend.
+- `QUOTE_TO_EMAIL`: comma-separated addresses that receive new leads.
 
-## Deploy on Vercel
+## SEO
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Per-page metadata and canonical URLs, JSON-LD (TravelAgency, TouristTrip, FAQPage, BreadcrumbList, ItemList), `sitemap.xml`, `robots.txt`, `llms.txt`, a generated Open Graph image and a web manifest.

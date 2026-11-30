@@ -1,0 +1,33 @@
+import { ChevronDown } from "lucide-react";
+import { JsonLd } from "./json-ld";
+import type { Faq as FaqItem } from "@/lib/faqs";
+
+/** Accessible accordion using native <details>, with FAQPage structured data. */
+export function Faq({ items, withSchema = true }: { items: FaqItem[]; withSchema?: boolean }) {
+  return (
+    <div className="divide-y divide-line rounded-2xl border border-line bg-white">
+      {items.map((f, i) => (
+        <details key={f.q} className="group px-6 [&_summary::-webkit-details-marker]:hidden" open={i === 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-green-900">
+            {f.q}
+            <ChevronDown className="size-5 shrink-0 text-gold-600 transition group-open:rotate-180" />
+          </summary>
+          <p className="pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+      {withSchema && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: items.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }}
+        />
+      )}
+    </div>
+  );
+}
