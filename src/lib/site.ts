@@ -57,7 +57,8 @@ export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export const nav = [
   { label: "Packages", href: "/hajj-packages-2027" },
-  { label: "Hotels", href: "/#hotels" },
+  { label: "Hotels", href: "/hotels" },
+  { label: "Hajj Guide", href: "/hajj-guide/day-by-day" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },

@@ -23,7 +23,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href.split("#")[0]) && !href.includes("#"));
 
   return (
-    <header className="sticky top-0 z-40">
+    <header className="sticky top-0 z-40 print:hidden">
       <div className="relative hidden bg-green-950 text-sm text-white/80 md:block">
         <div className="gold-hairline absolute inset-x-0 bottom-0" />
         <div className="container-x flex h-9 items-center justify-between gap-4">

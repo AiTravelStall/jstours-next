@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppButton } from "@/components/cta";
 import { EnquiryButton } from "@/components/enquiry";
+import { CallbackForm } from "@/components/lead-forms";
 import { PageHero } from "@/components/page-hero";
 import { fullAddress, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Hajj Office on Cunningham Road, Bangalore",
+  title: "Contact Our Hajj Office in Bangalore",
   description: `Visit or call J.S. Tours & Travels, ${fullAddress}. Speak to our Hajj team about Hajj 2027 packages.`,
   alternates: { canonical: "/contact" },
 };
@@ -87,6 +88,16 @@ export default function ContactPage() {
             </div>
           </div>
 
+          <div className="space-y-8">
+          <section id="call-back" aria-labelledby="call-back-title" className="scroll-mt-28 rounded-2xl border border-gold-400 bg-ivory p-6 shadow-card">
+            <h2 id="call-back-title" className="text-2xl font-bold text-green-900">
+              Request a call back
+            </h2>
+            <p className="mt-1 text-[15px] text-muted">Leave your number and Yasin Sharieff will call you within one working day.</p>
+            <div className="mt-5">
+              <CallbackForm />
+            </div>
+          </section>
           <div className="min-h-96 overflow-hidden rounded-2xl border border-line shadow-card">
             <iframe
               title={`Map to ${site.name}`}
@@ -95,6 +106,7 @@ export default function ContactPage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
           </div>
         </div>
       </section>

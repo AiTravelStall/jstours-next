@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CallButton, WhatsAppButton } from "./cta";
 import { StarPattern } from "./ornaments";
 import { site } from "@/lib/site";
@@ -21,6 +22,12 @@ export function CtaBand() {
           <WhatsAppButton className="px-7 py-3.5">WhatsApp us</WhatsAppButton>
           <CallButton variant="outline-light" className="px-7 py-3.5" />
         </div>
+        <p className="mt-5 text-[15px] text-white/75">
+          Prefer we call you?{" "}
+          <Link href="/contact#call-back" className="font-semibold text-gold-200 underline underline-offset-2">
+            Request a call back
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -53,6 +53,29 @@ export const hotels: Record<HotelId, Hotel> = {
   },
 };
 
+// Where each hotel is and how rooms are shared, for the hotels page. Location text is from the change list.
+export const hotelDetails: Record<HotelId, { location: string; sharing: string }> = {
+  fairmont: {
+    location: "In the Abraj Al Bait (Makkah Clock Tower) complex, facing Masjid al-Haram.",
+    sharing: "4, 3 or 2 sharing, as you book.",
+  },
+  biltmore: { location: "Beside Masjid an-Nabawi, Madinah.", sharing: "4, 3 or 2 sharing, as you book." },
+  "makkah-hotel": { location: "Makkah. Your stay before the 5 days of Hajj on Platinum 13.", sharing: "4, 3 or 2 sharing, as you book." },
+  "makkah-tower": { location: "Makkah. Two weeks after Hajj on Gold 30.", sharing: "4, 3 or 2 sharing, as you book." },
+  "madina-hilton": { location: "Madinah. Eight nights on Gold 30.", sharing: "4, 3 or 2 sharing, as you book." },
+  aziziya: {
+    location: "Aziziya, Makkah, close to Mina. Before and after the 5 days of Hajj. Building to be confirmed.",
+    sharing: "Shared 4 or 5 to a room, whatever sharing you book in the hotels. A twin room costs SAR 4,000 extra per person.",
+  },
+};
+
+/** Which packages use a hotel, and on which dates. */
+export function staysAt(id: HotelId) {
+  return packages.flatMap((p) =>
+    p.itinerary.filter((s) => s.hotel === id).map((s) => ({ pkg: p, dates: s.dates })),
+  );
+}
+
 export type ItineraryStop = {
   dates: string;
   stay: string;
@@ -227,6 +250,34 @@ export const notIncluded = [
   "Private car for the 5 days of Hajj: at Saudi Ministry of Hajj transport rates",
   "Wheelchair: bring one from Bangalore or buy one in Saudi Arabia",
   "Personal expenses and excess baggage",
+] as const;
+
+// Short labels in the same order, for the 2-column grid on phones (design fix P5).
+export const includedShort = [
+  "Hajj visa",
+  "Travel insurance",
+  "Saudi Airlines flights",
+  "Hotels as listed",
+  "VIP Zone 1 tents",
+  "3 buffet meals a day",
+  "Unlimited laundry",
+  "Ziyarat by A/C coach",
+  "A/C coach Mina to Makkah",
+  "Group leader, 20+ years",
+  "Doctor with the group",
+  "Zamzam and Hajj kit",
+  "Pre-Hajj meeting",
+] as const;
+
+export const notIncludedShort = [
+  "GST 5% and TCS 2%",
+  "Qurbani: SAR 750",
+  "Aziziya twin: SAR 4,000",
+  "Business Class: ₹95,000",
+  "Kidana (not allowed now)",
+  "Private car (Ministry rates)",
+  "Wheelchair",
+  "Personal expenses, excess baggage",
 ] as const;
 
 export function extrasFor(pkg: HajjPackage) {

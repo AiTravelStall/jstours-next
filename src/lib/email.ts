@@ -77,7 +77,12 @@ ${list(notIncluded)}
   };
 }
 
-const formLabel: Record<string, string> = { enquiry: "Enquiry", callback: "Call-back request", interest: "Hajj 2028 / Umrah interest" };
+const formLabel: Record<string, string> = {
+  enquiry: "Enquiry",
+  callback: "Call-back request",
+  guide: "Free Hajj guide request (send the PDF on WhatsApp)",
+  interest: "Hajj 2028 / Umrah interest",
+};
 
 export function teamEmail(lead: Lead, pkg: HajjPackage | undefined) {
   const rows: [string, string | undefined][] = [

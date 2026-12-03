@@ -8,19 +8,21 @@ import { fullAddress, site } from "@/lib/site";
 
 const links = [
   { label: "Packages", href: "/hajj-packages-2027" },
-  { label: "Hotels", href: "/#hotels" },
+  { label: "Hotels", href: "/hotels" },
+  { label: "Hajj Guide", href: "/hajj-guide/day-by-day" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
   { label: "Refund policy", href: "/refund-policy" },
+  { label: "Terms", href: "/terms" },
   { label: "Privacy", href: "/privacy-policy" },
 ];
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-green-950 pb-24 text-white/75 lg:pb-24">
+    <footer className="relative overflow-hidden bg-green-950 pb-24 text-white/75 lg:pb-24 print:hidden">
       <StarPattern id="footer-pattern" className="pointer-events-none absolute inset-0 text-gold-400/[0.05]" />
-      <div className="container-x relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.4fr]">
+      <div className="container-x relative grid gap-8 py-12 md:grid-cols-2 md:gap-10 md:py-14 lg:grid-cols-[1.5fr_0.8fr_1.4fr]">
         <div>
           <Logo tone="light" />
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed">
@@ -39,7 +41,7 @@ export function Footer() {
 
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-gold-400">Links</h2>
-          <ul className="mt-3 text-[15px]">
+          <ul className="mt-3 grid grid-cols-2 text-[15px] md:grid-cols-1">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="flex min-h-11 items-center hover:text-white">

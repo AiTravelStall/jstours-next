@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
+  ChevronDown,
   Building2,
   Check,
   FileCheck2,
@@ -17,6 +18,7 @@ import {
 import { CallButton, WhatsAppButton } from "@/components/cta";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
+import { GuideForm } from "@/components/lead-forms";
 import { JsonLd } from "@/components/json-ld";
 import { EightPointStar, StarPattern } from "@/components/ornaments";
 import { PackageCard } from "@/components/package-card";
@@ -24,7 +26,16 @@ import { PriceTable } from "@/components/price-table";
 import { SectionHeading } from "@/components/section-heading";
 import { hasCertificate } from "@/lib/certificate";
 import { homeFaqs } from "@/lib/faqs";
-import { bookingSteps, fromPrice, hotels, included, notIncluded, packages } from "@/lib/packages";
+import {
+  bookingSteps,
+  fromPrice,
+  hotels,
+  included,
+  includedShort,
+  notIncluded,
+  notIncludedShort,
+  packages,
+} from "@/lib/packages";
 import { inr, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -65,7 +76,7 @@ const reasons = [
   },
 ];
 
-const concerns: { q: string; a: string; certificate?: boolean }[] = [
+const concerns: { q: string; a: string; certificate?: boolean; guide?: boolean }[] = [
   {
     q: "Is this operator genuine?",
     a: `Govt. approved HGO for Haj 2027, Reg. No. ${site.registration.short}. Serving Hujjaj from our Cunningham Road office since 2006.`,
@@ -82,6 +93,7 @@ const concerns: { q: string; a: string; certificate?: boolean }[] = [
   {
     q: "We don't know the rituals well",
     a: "A scholar takes you through every ritual at our pre-Hajj meeting in Bangalore, and our group leader guides you on the ground.",
+    guide: true,
   },
   { q: "What about Mina?", a: "VIP 'A' category tents in Zone 1 on every package." },
   { q: "What will we eat?", a: "Breakfast, lunch and dinner every day, hotel buffets of Indian and international dishes." },
@@ -151,7 +163,7 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md pt-14 lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-[17rem] pt-14 md:max-w-md lg:max-w-none">
             <p lang="ar" dir="rtl" className="absolute right-0 top-0 font-arabic text-3xl text-gold-400/90 sm:text-4xl">
               لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ
             </p>
@@ -203,7 +215,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT */}
-      <section className="py-16 lg:py-28">
+      <section className="py-14 lg:py-28">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading
@@ -235,7 +247,7 @@ export default function Home() {
               <WhatsAppButton />
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-2xl border-[3px] border-green-600/60 p-2">
+          <div className="relative hidden overflow-hidden rounded-2xl border-[3px] border-green-600/60 p-2 md:block">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <Image
                 src="/images/hgo-hajj-2027-announcement.jpg"
@@ -250,7 +262,7 @@ export default function Home() {
       </section>
 
       {/* WHY J.S. TOURS */}
-      <section className="relative overflow-hidden bg-ivory py-16 lg:py-28">
+      <section className="relative overflow-hidden bg-ivory py-14 lg:py-28">
         <EightPointStar className="pointer-events-none absolute -right-24 top-10 size-80 text-gold-500/[0.07]" />
         <div className="container-x relative">
           <SectionHeading
@@ -261,12 +273,14 @@ export default function Home() {
               </>
             }
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid divide-y divide-line sm:mt-10 sm:grid-cols-2 sm:gap-5 sm:divide-y-0 lg:grid-cols-3">
             {reasons.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border border-line bg-white p-6">
-                <Icon className="size-7 text-green-700" />
-                <h3 className="mt-4 text-lg font-bold leading-snug text-green-900">{title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
+              <div key={title} className="flex gap-4 py-4 sm:block sm:rounded-2xl sm:border sm:border-line sm:bg-white sm:p-6">
+                <Icon className="mt-0.5 size-6 shrink-0 text-green-700 sm:size-7" />
+                <div>
+                  <h3 className="font-bold leading-snug text-green-900 sm:mt-4 sm:text-lg">{title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted sm:mt-2">{text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -274,7 +288,7 @@ export default function Home() {
       </section>
 
       {/* PACKAGES */}
-      <section id="packages" className="scroll-mt-24 py-16 lg:py-28">
+      <section id="packages" className="scroll-mt-24 py-14 lg:py-28">
         <div className="container-x">
           <SectionHeading
             eyebrow="Hajj 2027 · Departure 10 May"
@@ -285,20 +299,27 @@ export default function Home() {
             }
             intro="All packages depart Bengaluru on 10 May 2027 on Saudi Airlines, with VIP 'A' category tents in Mina Zone 1. Prices are per person, plus 5% GST and 2% TCS."
           />
-          <div className="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {/* Phones: a swipeable row of cards; tablets and up: a grid. */}
+          <div className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-10 md:grid md:snap-none md:grid-cols-2 md:gap-7 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
             {packages.map((p) => (
-              <PackageCard key={p.slug} pkg={p} />
+              <div key={p.slug} className="w-[85%] shrink-0 snap-center md:contents">
+                <PackageCard pkg={p} />
+              </div>
             ))}
           </div>
-          <div className="mt-14">
-            <h3 className="mb-5 text-2xl font-bold text-green-900">Compare the three packages</h3>
-            <PriceTable />
+          <p className="mt-2 text-center text-sm text-muted md:hidden">Swipe to see all three packages</p>
+          <div className="mt-10 md:mt-14">
+            <h3 className="mb-5 text-2xl font-bold text-green-900">
+              <span className="md:hidden">Prices per person</span>
+              <span className="hidden md:inline">Compare the three packages</span>
+            </h3>
+            <PriceTable compactOnMobile />
           </div>
         </div>
       </section>
 
       {/* CONCERNS */}
-      <section className="bg-mint-50 py-16 lg:py-24">
+      <section className="bg-mint-50 py-14 lg:py-24">
         <div className="container-x">
           <SectionHeading
             title={
@@ -307,11 +328,14 @@ export default function Home() {
               </>
             }
           />
-          <dl className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="mt-8 grid items-start gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
             {concerns.map((c) => (
-              <div key={c.q} className="rounded-2xl border border-line bg-white p-6">
-                <dt className="text-lg font-bold text-green-900">{c.q}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-muted">
+              <details key={c.q} className="group rounded-2xl border border-line bg-white px-5 [&_summary::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-bold text-green-900 md:text-lg">
+                  {c.q}
+                  <ChevronDown className="size-5 shrink-0 text-gold-600 transition group-open:rotate-180" />
+                </summary>
+                <p className="pb-5 text-[15px] leading-relaxed text-muted">
                   {c.a}
                   {c.certificate && hasCertificate && (
                     <>
@@ -321,10 +345,18 @@ export default function Home() {
                       </a>
                     </>
                   )}
-                </dd>
-              </div>
+                  {c.guide && (
+                    <>
+                      {" "}
+                      <Link href="/hajj-guide/day-by-day" className="font-semibold text-green-700 underline underline-offset-2">
+                        Read the free day-by-day guide.
+                      </Link>
+                    </>
+                  )}
+                </p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -339,7 +371,7 @@ export default function Home() {
               </>
             }
           />
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 hidden gap-8 md:grid md:grid-cols-2">
             {[hotels.fairmont, hotels.biltmore].map((h) => (
               <article key={h.id} className="overflow-hidden rounded-2xl bg-green-950/40 ring-1 ring-gold-500/25">
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -353,19 +385,25 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {stays.slice(2).map((s) => (
-              <li key={s.id} className="rounded-xl bg-white/5 p-5 ring-1 ring-white/10">
-                <p className="font-bold text-gold-200">{hotels[s.id].name}</p>
-                <p className="mt-1 text-[15px] text-white/80">{s.text}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:mt-8 md:gap-4">
+            {stays.map((s, i) => (
+              <li key={s.id} className={`rounded-xl bg-white/5 p-4 ring-1 ring-white/10 md:p-5 ${i < 2 ? "md:hidden" : ""}`}>
+                <p className="font-bold leading-snug text-gold-200">{hotels[s.id].name}</p>
+                <p className="mt-1 text-sm text-white/80 md:text-[15px]">{s.text}</p>
               </li>
             ))}
           </ul>
+          <Link
+            href="/hotels"
+            className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-lg bg-gold-metal px-6 py-3 text-[15px] font-semibold"
+          >
+            See all hotels <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
 
       {/* 5 DAYS OF HAJJ */}
-      <section className="py-16 lg:py-28">
+      <section className="py-14 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading
@@ -377,18 +415,18 @@ export default function Home() {
               }
               intro="From the tents of Mina to the plains of Arafat, our group leader stays with you through every rite."
             />
-            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-gold-400 bg-gold-200/30 p-5">
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-gold-400 bg-gold-200/30 p-4 sm:mt-8 sm:p-5">
               <Tent className="size-10 shrink-0 text-gold-600" />
               <p className="text-[15px] font-semibold text-green-900">VIP &apos;A&apos; category tents in Mina Zone 1 on every package.</p>
             </div>
           </div>
           <ol className="grid gap-5 sm:grid-cols-2">
             {hajjDays.map((d, i) => (
-              <li key={d.day} className="relative rounded-2xl border border-line bg-white p-6 shadow-card">
-                <span className="absolute right-5 top-5 text-4xl font-bold text-mint-100">0{i + 1}</span>
+              <li key={d.day} className="relative border-l-2 border-gold-400 py-1 pl-4 sm:rounded-2xl sm:border sm:border-line sm:bg-white sm:p-6 sm:shadow-card">
+                <span className="absolute right-5 top-5 hidden text-4xl font-bold text-mint-100 sm:block">0{i + 1}</span>
                 <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-gold-600">{d.day}</p>
-                <h3 className="mt-2 text-lg font-bold text-green-800">{d.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.text}</p>
+                <h3 className="mt-1 text-lg font-bold text-green-800 sm:mt-2">{d.title}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted sm:mt-2">{d.text}</p>
               </li>
             ))}
           </ol>
@@ -396,7 +434,7 @@ export default function Home() {
       </section>
 
       {/* INCLUDED / NOT INCLUDED */}
-      <section className="bg-mint-50 py-16 lg:py-24">
+      <section className="bg-mint-50 py-14 lg:py-24">
         <div className="container-x">
           <SectionHeading
             title={
@@ -405,35 +443,37 @@ export default function Home() {
               </>
             }
           />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl bg-white p-6 shadow-card">
-              <h3 className="text-lg font-bold text-green-900">Included</h3>
-              <ul className="mt-4 space-y-3">
-                {included.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
-                    <Check className="mt-1 size-4 shrink-0 text-green-600" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl bg-white p-6 shadow-card">
-              <h3 className="text-lg font-bold text-green-900">Not included</h3>
-              <ul className="mt-4 space-y-3">
-                {notIncluded.map((item) => (
-                  <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
-                    <X className="mt-1 size-4 shrink-0 text-muted" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-8 grid gap-5 md:mt-10 lg:grid-cols-2 lg:gap-6">
+            {[
+              { title: "Included", items: included, short: includedShort, Icon: Check, tone: "text-green-600" },
+              { title: "Not included", items: notIncluded, short: notIncludedShort, Icon: X, tone: "text-muted" },
+            ].map(({ title, items, short, Icon, tone }) => (
+              <div key={title} className="rounded-2xl bg-white p-5 shadow-card md:p-6">
+                <h3 className="text-lg font-bold text-green-900">{title}</h3>
+                <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2.5 md:grid-cols-1 md:gap-y-3">
+                  {items.map((item, i) => (
+                    <li key={item} className="flex gap-2 text-sm leading-snug md:gap-3 md:text-[15px] md:leading-relaxed">
+                      <Icon className={`mt-0.5 size-4 shrink-0 md:mt-1 ${tone}`} />
+                      <span className="md:hidden">{short[i]}</span>
+                      <span className="hidden md:inline">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+          <p className="mt-4 text-sm text-muted md:hidden">
+            Full details on each{" "}
+            <Link href="/hajj-packages-2027" className="font-semibold text-green-700 underline underline-offset-2">
+              package page
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
       {/* WHO TRAVELS WITH YOU */}
-      <section className="py-16 lg:py-24">
+      <section className="py-14 lg:py-24">
         <div className="container-x grid items-center gap-8 lg:grid-cols-[auto_1fr]">
           <span className="flex size-20 items-center justify-center rounded-full bg-luxe text-gold-400 ring-1 ring-gold-500/40">
             <BadgeCheck className="size-10" />
@@ -452,7 +492,7 @@ export default function Home() {
       </section>
 
       {/* HOW TO BOOK */}
-      <section className="bg-ivory py-16 lg:py-24">
+      <section className="bg-ivory py-14 lg:py-24">
         <div className="container-x">
           <SectionHeading
             eyebrow={`Last date to book: ${site.bookBy}`}
@@ -462,12 +502,16 @@ export default function Home() {
               </>
             }
           />
-          <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+          <ol className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5 lg:grid-cols-5">
             {bookingSteps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-line bg-white p-6">
-                <span className="flex size-10 items-center justify-center rounded-full bg-green-700 font-bold text-gold-200">{i + 1}</span>
-                <h3 className="mt-4 font-bold text-green-900">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.text}</p>
+              <li key={s.title} className="flex gap-4 md:block md:rounded-2xl md:border md:border-line md:bg-white md:p-6">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-green-700 font-bold text-gold-200 md:size-10">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="font-bold text-green-900 md:mt-4">{s.title}</h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-muted md:mt-2">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -475,6 +519,10 @@ export default function Home() {
             Bank details are shared only on a verified call from our office numbers. Read our{" "}
             <Link href="/refund-policy" className="font-semibold text-green-700 underline underline-offset-2">
               cancellation and refund policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/terms" className="font-semibold text-green-700 underline underline-offset-2">
+              booking terms
             </Link>
             .
           </p>
@@ -485,8 +533,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FREE GUIDE */}
+      <section className="relative overflow-hidden bg-luxe py-14 text-white lg:py-24">
+        <StarPattern id="guide-pattern" className="pointer-events-none absolute inset-0 text-gold-400/[0.06]" />
+        <div className="container-x relative grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <SectionHeading
+              tone="dark"
+              eyebrow="Free guide"
+              title={
+                <>
+                  Your Hajj, <em>day by day</em>
+                </>
+              }
+              intro="A free guide to every ritual from 8 to 12 Dhul Hijjah, with the Fard and Wajib acts marked. Enter your name and WhatsApp number to get it."
+            />
+            <Link href="/hajj-guide/day-by-day" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-gold-200 hover:underline">
+              Read it online <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <GuideForm tone="dark" />
+        </div>
+      </section>
+
       {/* FAQ */}
-      <section className="py-16 lg:py-28">
+      <section className="py-14 lg:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr]">
           <div>
             <SectionHeading
@@ -501,7 +572,7 @@ export default function Home() {
               All FAQs <ArrowRight className="size-4" />
             </Link>
           </div>
-          <Faq items={homeFaqs} withSchema={false} />
+          <Faq items={homeFaqs} withSchema={false} openFirst={false} />
         </div>
       </section>
 

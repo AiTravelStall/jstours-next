@@ -24,9 +24,15 @@ npm run dev                  # http://localhost:3000
 | Colours, fonts and design utilities | `src/app/globals.css` |
 | Request Quotation popup | `src/components/quote.tsx` |
 | Quotation emails (sent with Resend) | `src/app/actions/quote.ts`, `src/lib/email.ts` |
+| Hajj guide text (page and PDF) | `src/lib/hajj-guide.ts` |
+| Lead delivery (email, Google Sheet, WhatsApp alert) | `src/lib/leads.ts`, `docs/leads-sheet.gs` |
 | Images | `public/images/` |
 
 Prices are intentionally not shown on the site. Visitors use **Request Quotation** (name, email, phone). The pilgrim receives the package details by email and the team receives the lead.
+
+## Hajj guide PDF
+
+`public/guides/hajj-2027-day-by-day-guide.pdf` is printed from `/hajj-guide/day-by-day`. After changing the guide text, run `npm run build && npm run start`, then `npm run guide:pdf` in another terminal, and commit the new PDF.
 
 ## Environment variables
 

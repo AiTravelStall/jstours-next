@@ -37,6 +37,25 @@ export function track(event: TrackEvent, params: Record<string, string | number 
   window.fbq?.("trackCustom", event, params);
 }
 
+const CONVERSION_KEY = "jst_conversion";
+
+/** Remembers a successful form so the thank-you page fires the conversion exactly once. */
+export function markConversion(form: string, packageSlug?: string) {
+  try {
+    sessionStorage.setItem(CONVERSION_KEY, JSON.stringify({ form, packageSlug }));
+  } catch {}
+}
+
+export function consumeConversion(): { form: string; packageSlug?: string } | null {
+  try {
+    const raw = sessionStorage.getItem(CONVERSION_KEY);
+    sessionStorage.removeItem(CONVERSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 const UTM_KEY = "jst_utm";
 
 /** First-touch UTM parameters, kept for the browser session so forms can send them with the lead. */

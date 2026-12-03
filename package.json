@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "guide:pdf": "bash scripts/build-guide-pdf.sh"
   },
   "dependencies": {
     "lucide-react": "^1.76.0",

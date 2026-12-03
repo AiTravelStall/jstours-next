@@ -38,7 +38,12 @@ export async function generateMetadata({ params }: PageProps<"/hajj-packages-202
     title: { absolute: pkg.seoTitle },
     description: pkg.seoDescription,
     alternates: { canonical: `/hajj-packages-2027/${pkg.slug}` },
-    openGraph: { title: pkg.seoTitle, description: pkg.seoDescription, url: `/hajj-packages-2027/${pkg.slug}` },
+    openGraph: {
+      title: pkg.seoTitle,
+      description: pkg.seoDescription,
+      url: `/hajj-packages-2027/${pkg.slug}`,
+      images: ["/opengraph-image"],
+    },
   };
 }
 
@@ -254,6 +259,10 @@ export default async function PackagePage({ params }: PageProps<"/hajj-packages-
               Bank details are shared only on a verified call from our office numbers. Read our{" "}
               <Link href="/refund-policy" className="font-semibold text-green-700 underline underline-offset-2">
                 cancellation and refund policy
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" className="font-semibold text-green-700 underline underline-offset-2">
+                booking terms
               </Link>
               .
             </p>

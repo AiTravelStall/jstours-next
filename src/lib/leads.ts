@@ -105,7 +105,11 @@ async function whatsappAlert(lead: Lead, pkg: HajjPackage | undefined): Promise<
   const apikey = process.env.CALLMEBOT_API_KEY;
   if (!phone || !apikey) return null;
   const text = [
-    `New ${lead.form} lead`,
+    lead.form === "callback"
+      ? "New call-back request"
+      : lead.form === "guide"
+        ? "New free guide request: send the Hajj guide PDF on WhatsApp"
+        : `New ${lead.form} lead`,
     `${lead.name} · ${lead.phone}`,
     pkg ? `Package: ${pkg.name}` : null,
     lead.travellers ? `Travellers: ${lead.travellers}` : null,

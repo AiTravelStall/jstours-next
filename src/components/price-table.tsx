@@ -14,11 +14,60 @@ const rows: { label: string; values: string[] }[] = [
   { label: "Mina tents", values: packages.map(() => "VIP 'A' Category, Zone 1") },
 ];
 
-/** Full comparison table from the confirmed facts, with prices for 4, 3 and 2 sharing. */
-export function PriceTable() {
+/** Prices only, sized to fit a phone without sideways scrolling. */
+function PriceMatrix() {
+  return (
+    <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-card">
+      <table className="w-full text-left text-[13px] sm:text-sm">
+        <caption className="sr-only">Hajj 2027 prices per person</caption>
+        <thead>
+          <tr className="bg-green-800 text-white">
+            <th scope="col" className="px-2.5 py-3 font-semibold">₹ per person</th>
+            {sharing.map((s) => (
+              <th key={s.key} scope="col" className="px-1.5 py-3 text-right font-semibold leading-tight last:pr-2.5">
+                {s.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {packages.map((p) => (
+            <tr key={p.slug} className={p.recommended ? "bg-gold-200/25" : ""}>
+              <th scope="row" className="px-2.5 py-3">
+                <Link href={`/hajj-packages-2027/${p.slug}`} className="font-bold text-green-800 underline underline-offset-2">
+                  {p.name}
+                </Link>
+                <span className="block text-[13px] font-normal text-muted">{p.duration}</span>
+              </th>
+              {sharing.map((s) => (
+                <td key={s.key} className="whitespace-nowrap px-1.5 py-3 text-right font-bold tabular-nums text-green-900 last:pr-2.5">
+                  {p.prices[s.key].toLocaleString("en-IN")}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/**
+ * Full comparison table from the confirmed facts, with prices for 4, 3 and 2 sharing.
+ * compactOnMobile swaps it for the price-only matrix below 768px (the full table is on /hajj-packages-2027).
+ */
+export function PriceTable({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
   return (
     <>
-      <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-card">
+      {compactOnMobile && (
+        <div className="md:hidden">
+          <PriceMatrix />
+          <Link href="/hajj-packages-2027#compare" className="mt-3 inline-flex min-h-11 items-center text-[15px] font-semibold text-green-700 underline underline-offset-2">
+            Compare hotels, dates and prices in full
+          </Link>
+        </div>
+      )}
+      <div className={`overflow-x-auto rounded-2xl border border-line bg-white shadow-card ${compactOnMobile ? "hidden md:block" : ""}`}>
         <table className="w-full min-w-[760px] text-left text-[15px]">
           <caption className="sr-only">Hajj 2027 packages and prices compared</caption>
           <thead>

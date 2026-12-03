@@ -8,7 +8,7 @@ import { hasCertificate } from "@/lib/certificate";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us | Serving Hujjaj from Bangalore since 2006",
+  title: "About Us: Serving Hujjaj since 2006",
   description: `J.S. Tours & Travels has taken pilgrims for Hajj and Umrah from Bangalore since April 2006. Eligible Hajj Group Organiser for Haj 2027, Reg. No. ${site.registration.short}.`,
   alternates: { canonical: "/about" },
 };

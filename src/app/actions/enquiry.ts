@@ -15,7 +15,7 @@ const optional = (max: number) =>
     .transform((v) => v || undefined);
 
 const schema = z.object({
-  form: z.enum(["enquiry", "callback", "interest"]).default("enquiry"),
+  form: z.enum(["enquiry", "callback", "guide", "interest"]).default("enquiry"),
   name: z.string().trim().min(2, "Please enter your name.").max(80),
   phone: z
     .string()

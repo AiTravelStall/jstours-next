@@ -10,11 +10,11 @@ export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; prior
   const stayHotels = [...new Set(pkg.itinerary.flatMap((s) => (s.hotel && s.hotel !== "aziziya" ? [s.hotel] : [])))];
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl ${
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0 ${
         pkg.recommended ? "border-gold-500 ring-2 ring-gold-400/60" : "border-line"
       }`}
     >
-      <Link href={href} className="relative block aspect-[16/10] overflow-hidden" tabIndex={-1} aria-hidden="true">
+      <Link href={href} className="relative block aspect-[2/1] overflow-hidden sm:aspect-[16/10]" tabIndex={-1} aria-hidden="true">
         <Image
           src={pkg.image}
           alt=""
@@ -32,44 +32,44 @@ export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; prior
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="px-6 pt-6">
         <h3 className="text-2xl font-bold text-green-800">
           <Link href={href} className="hover:underline">
             {pkg.name}
           </Link>
         </h3>
         <p className="mt-1 text-sm font-medium text-gold-600">{pkg.aziziya ? "Includes Aziziya stay" : "No Aziziya stay"}</p>
+      </div>
 
-        <ul className="mt-5 space-y-2.5 text-[15px] text-ink">
-          <li className="flex gap-2.5">
-            <CalendarDays className="mt-0.5 size-4 shrink-0 text-green-600" />
-            {pkg.dates}
-          </li>
-          <li className="flex gap-2.5">
-            <BedDouble className="mt-0.5 size-4 shrink-0 text-green-600" />
-            {stayHotels.map((h) => hotels[h].name.replace(/ \(formerly [^)]+\)|, Madinah/g, "")).join(" · ")}
-          </li>
-          <li className="flex gap-2.5">
-            <Tent className="mt-0.5 size-4 shrink-0 text-green-600" />
-            VIP &apos;A&apos; Category tents, Zone 1
-          </li>
-        </ul>
+      <ul className="mt-4 space-y-2.5 px-6 text-[15px] text-ink">
+        <li className="flex gap-2.5">
+          <CalendarDays className="mt-0.5 size-4 shrink-0 text-green-600" />
+          {pkg.dates}
+        </li>
+        <li className="flex gap-2.5">
+          <BedDouble className="mt-0.5 size-4 shrink-0 text-green-600" />
+          {stayHotels.map((h) => hotels[h].name.replace(/ \(formerly [^)]+\)|, Madinah/g, "")).join(" · ")}
+        </li>
+        <li className="flex gap-2.5">
+          <Tent className="mt-0.5 size-4 shrink-0 text-green-600" />
+          VIP &apos;A&apos; Category tents, Zone 1
+        </li>
+      </ul>
 
-        <div className="mt-auto pt-6">
-          <p className="text-sm text-muted">From, per person (4 sharing)</p>
-          <p className="text-3xl font-bold text-green-900">{inr(pkg.prices.quad)}</p>
-          <p className="text-sm text-muted">plus 5% GST and 2% TCS</p>
-          <div className="mt-5 grid grid-cols-2 gap-3">
-            <Link
-              href={href}
-              className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-green-700 px-3 py-3 text-sm font-semibold text-green-700 transition hover:bg-mint-50"
-            >
-              View package <ArrowRight className="size-4" />
-            </Link>
-            <WhatsAppButton message={packageWhatsAppMessage(pkg.name)} className="px-3">
-              WhatsApp
-            </WhatsAppButton>
-          </div>
+      <div className="mt-auto px-6 pb-6 pt-5">
+        <p className="text-sm text-muted">From, per person (4 sharing)</p>
+        <p className="text-3xl font-bold text-green-900">{inr(pkg.prices.quad)}</p>
+        <p className="text-sm text-muted">plus 5% GST and 2% TCS</p>
+        <div className="mt-5 grid grid-cols-2 gap-3">
+          <Link
+            href={href}
+            className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-green-700 px-3 py-3 text-sm font-semibold text-green-700 transition hover:bg-mint-50"
+          >
+            View package <ArrowRight className="size-4" />
+          </Link>
+          <WhatsAppButton message={packageWhatsAppMessage(pkg.name)} className="px-3">
+            WhatsApp
+          </WhatsAppButton>
         </div>
       </div>
     </article>

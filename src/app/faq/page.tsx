@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero";
 import { faqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "Hajj 2027 FAQs | Prices, Hotels, Aziziya, Refunds and Documents",
+  title: "Hajj 2027 FAQs: Prices, Aziziya, Refunds",
   description:
     "Hajj 2027 from Bangalore: approval, packages and hotels, Aziziya rooms, prices and taxes, last date to book (28 January 2027), refunds, documents and mahram rules.",
   alternates: { canonical: "/faq" },

@@ -28,7 +28,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       className={`${base} bg-[#1f9d55] text-white hover:bg-[#188a49] ${className}`}
     >
-      <WhatsAppIcon className="size-4" /> {children}
+      <WhatsAppIcon className="size-4 shrink-0" /> {children}
     </a>
   );
 }

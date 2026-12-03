@@ -9,8 +9,8 @@ import { fromPrice, packages } from "@/lib/packages";
 import { inr, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Hajj Packages 2027 from Bangalore: Prices and Hotels",
-  description: `Platinum 13, Signature 20 and Gold 30: Hajj 2027 packages from Bangalore with Fairmont Makkah, Biltmore Madinah and VIP Zone 1 tents. From ${inr(fromPrice)} per person plus GST and TCS.`,
+  title: "Hajj Packages 2027 Prices from Bangalore",
+  description: `Platinum 13, Signature 20 and Gold 30 from Bangalore: Fairmont Makkah, Biltmore Madinah, VIP Zone 1 tents. From ${inr(fromPrice)} per person + GST and TCS.`,
   alternates: { canonical: "/hajj-packages-2027" },
 };
 
@@ -41,7 +41,7 @@ export default function PackagesPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-14 lg:py-20">
+      <section id="compare" className="scroll-mt-24 bg-ivory py-14 lg:py-20">
         <div className="container-x">
           <SectionHeading
             title={

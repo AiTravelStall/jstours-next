@@ -14,10 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("", 1, "weekly"),
     page("/hajj-packages-2027", 0.9, "weekly"),
     ...packages.map((p) => page(`/hajj-packages-2027/${p.slug}`, 0.9, "weekly")),
+    page("/hotels", 0.8),
+    page("/hajj-guide/day-by-day", 0.8),
     page("/about", 0.6),
     page("/faq", 0.6),
     page("/contact", 0.7),
     page("/refund-policy", 0.3, "yearly"),
+    page("/terms", 0.3, "yearly"),
     page("/privacy-policy", 0.2, "yearly"),
   ];
 }

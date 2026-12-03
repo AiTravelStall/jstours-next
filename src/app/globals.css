@@ -104,3 +104,18 @@ dialog::backdrop {
   background-image: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
   height: 1px;
 }
+
+/* A4 print layout, used to generate the Hajj guide PDF. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: #fff;
+  }
+}
