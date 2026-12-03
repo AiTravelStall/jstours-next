@@ -5,9 +5,9 @@ import { PageHero } from "@/components/page-hero";
 import { faqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "Hajj 2027 FAQs | Packages, Hotels, Tents & Documents",
+  title: "Hajj 2027 FAQs | Prices, Hotels, Aziziya, Refunds and Documents",
   description:
-    "Answers to common questions about J.S. Tours & Travels Hajj 2027 packages from Bangalore: departure dates, hotels, VIP tents in Mina, inclusions, documents and booking.",
+    "Hajj 2027 from Bangalore: approval, packages and hotels, Aziziya rooms, prices and taxes, last date to book (28 January 2027), refunds, documents and mahram rules.",
   alternates: { canonical: "/faq" },
 };
 
@@ -22,7 +22,7 @@ export default function FaqPage() {
             Frequently Asked <span className="text-gold-gradient">Questions</span>
           </>
         }
-        intro="Everything you need to know before you book your Hajj with J.S. Tours & Travels."
+        intro="Last date to book: 28 January 2027. For anything not answered here, WhatsApp or call +91 90199 11662."
       />
       <section className="py-16 lg:py-24">
         <div className="container-x max-w-3xl">

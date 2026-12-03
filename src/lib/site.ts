@@ -1,25 +1,40 @@
 export const site = {
   name: "J.S. Tours & Travels",
   legalName: "J S Tours & Travels",
-  tagline: "Haj, Umrah & Ziarath",
+  tagline: "Haj, Umrah & Ziyarat",
   url: "https://www.jstours.com",
   description:
-    "J.S. Tours & Travels is a Bangalore-based Hajj Group Organiser approved by the Ministry of Minority Affairs, Govt of India, offering premium Hajj 2027 packages with Fairmont Makkah, The Biltmore (Ex. Oberoi) Madinah and VIP Tents 'A' Category Zone 1.",
+    "Govt. approved Hajj Group Organiser since 2006. Hajj 2027 packages of 13, 20 and 30 days with Fairmont Makkah, Biltmore Madinah and VIP Zone 1 tents. From ₹10,00,000.",
   hajjYear: "2027",
   hijriYear: "1448",
-  departure: "10th May 2027",
+  servingSince: "2006",
+  foundingDate: "2006-04",
+  departure: "10 May 2027",
+  bookBy: "28 January 2027",
+  bookByIso: "2027-01-28",
   airline: "Saudi Airlines",
-  tents: "VIP Tents 'A' Category Zone 1",
-  yearsOfService: "10+",
+  tents: "VIP 'A' Category tents, Mina Zone 1",
+  advance: 856000,
+  registration: {
+    short: "KA03760827",
+    full: "KA03760827/Cat-II/28148/2027",
+    category: "Category II, Experienced",
+    certificateDate: "6 August 2026",
+    ministryListDate: "26 September 2026",
+  },
+  certificate: "/hgo-certificate-2027.pdf",
+  groupLeader: "Abdur Rahman",
   address: {
-    street: "#9/1, Cunningham Road, Flat G-1A, Commerce House Building",
-    locality: "Bangalore",
+    street: "No. 9/1, Flat G-1A, Commerce House Building, Cunningham Road",
+    locality: "Bengaluru",
     region: "Karnataka",
     postalCode: "560052",
     country: "IN",
   },
-  phone: { label: "+91 80730 24103", href: "tel:+918073024103" },
-  whatsapp: "918073024103",
+  // Commerce House, Cunningham Road
+  geo: { latitude: 12.9868, longitude: 77.5944 },
+  phone: { label: "+91 90199 11662", href: "tel:+919019911662", e164: "+919019911662" },
+  whatsapp: "919019911662",
   emails: ["jshajumrah@gmail.com", "labbaikintl@gmail.com"],
   contacts: [
     { name: "J. Salim Shariff", phone: "98450 41337", href: "tel:+919845041337" },
@@ -32,17 +47,18 @@ export const site = {
   mapLink: "https://www.google.com/maps/search/?api=1&query=Commerce+House+Cunningham+Road+Bangalore+560052",
 } as const;
 
-export const fullAddress = `${site.address.street}, ${site.address.locality} - ${site.address.postalCode}, ${site.address.region}`;
+export const fullAddress = `${site.address.street}, ${site.address.locality} ${site.address.postalCode}`;
 
-export function whatsappLink(message = "Assalamu Alaikum, I would like to know more about your Hajj 2027 packages.") {
+export function whatsappLink(message = "Assalamu alaikum, please send me details of your Hajj 2027 packages.") {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "Hajj Packages", href: "/hajj-packages-2027" },
-  { label: "Our Hotels", href: "/#hotels" },
-  { label: "About Us", href: "/about" },
+  { label: "Packages", href: "/hajj-packages-2027" },
+  { label: "Hotels", href: "/#hotels" },
+  { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ] as const;

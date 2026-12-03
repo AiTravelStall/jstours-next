@@ -26,7 +26,7 @@ export function PageHero({
       <StarPattern id="page-hero-pattern" className="pointer-events-none absolute inset-0 text-gold-400/[0.08]" />
       <div className="container-x relative py-14 lg:py-20">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/70">
+          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/75">
             {all.map((c, i) => (
               <li key={c.href} className="flex items-center gap-1.5">
                 {i > 0 && <ChevronRight className="size-3.5 text-gold-400" />}
@@ -43,7 +43,7 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        {eyebrow && <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">{eyebrow}</p>}
+        {eyebrow && <p className="mt-8 text-[13px] font-semibold uppercase tracking-[0.08em] text-gold-400">{eyebrow}</p>}
         <h1 className={`${eyebrow ? "mt-3" : "mt-8"} max-w-3xl text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl`}>
           {title}
         </h1>

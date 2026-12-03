@@ -25,7 +25,7 @@ export function SectionHeading({
     <div className={center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       {eyebrow && (
         <p
-          className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${dark ? "text-gold-400" : "text-gold-600"}`}
+          className={`mb-3 text-[13px] font-semibold uppercase tracking-[0.08em] ${dark ? "text-gold-400" : "text-gold-600"}`}
         >
           {eyebrow}
         </p>

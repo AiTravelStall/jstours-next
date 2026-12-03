@@ -13,44 +13,42 @@ export const hotels: Record<HotelId, Hotel> = {
     id: "fairmont",
     name: "Hotel Fairmont Makkah",
     city: "Makkah",
-    summary:
-      "Part of the Abraj Al Bait (Makkah Clock Tower) complex directly overlooking Masjid al-Haram, one of the closest five-star addresses to the Haram.",
-    image: "/images/makkah-clock-tower.jpg",
+    summary: "In the Abraj Al Bait (Makkah Clock Tower) complex facing Masjid al-Haram.",
+    image: "/images/kaaba.jpg",
   },
   biltmore: {
     id: "biltmore",
-    name: "Hotel Biltmore (Ex. Oberoi) Madinah",
+    name: "Hotel Biltmore (formerly Oberoi), Madinah",
     city: "Madinah",
-    summary:
-      "The former Oberoi Madinah, a five-star hotel in the central area beside Masjid an-Nabawi, so you are moments from the Prophet's Mosque for every prayer.",
+    summary: "Beside Masjid an-Nabawi.",
     image: "/images/masjid-nabawi.jpg",
+  },
+  "makkah-hotel": {
+    id: "makkah-hotel",
+    name: "Makkah Hotel (formerly Makkah Hilton)",
+    city: "Makkah",
+    summary: "Your stay in Makkah before Hajj on Platinum 13.",
+    image: "/images/kaaba.jpg",
   },
   "makkah-tower": {
     id: "makkah-tower",
-    name: "Hotel Makkah Tower (Ex. Hilton)",
+    name: "Hotel Makkah Tower (formerly Hilton)",
     city: "Makkah",
-    summary: "Five-star accommodation in Makkah's central area, close to Masjid al-Haram.",
+    summary: "Two weeks in Makkah after Hajj on Gold 30.",
     image: "/images/kaaba.jpg",
   },
   "madina-hilton": {
     id: "madina-hilton",
     name: "Hotel Madina Hilton",
     city: "Madinah",
-    summary: "Five-star accommodation in the central area near Masjid an-Nabawi.",
+    summary: "Eight nights in Madinah on Gold 30.",
     image: "/images/masjid-nabawi.jpg",
   },
   aziziya: {
     id: "aziziya",
     name: "Aziziya Hotel",
     city: "Makkah",
-    summary: "Fully furnished accommodation in Aziziya, close to Mina, for the days before and after Hajj.",
-    image: "/images/kaaba.jpg",
-  },
-  "makkah-hotel": {
-    id: "makkah-hotel",
-    name: "Makkah Hotel",
-    city: "Makkah",
-    summary: "Five-star stay in Makkah before the days of Hajj.",
+    summary: "Before and after the 5 days of Hajj on Signature 20 and Gold 30. Rooms shared 4 or 5 to a room.",
     image: "/images/kaaba.jpg",
   },
 };
@@ -58,92 +56,130 @@ export const hotels: Record<HotelId, Hotel> = {
 export type ItineraryStop = {
   dates: string;
   stay: string;
-  days?: string;
+  city: "Makkah" | "Madinah" | "Mina and Arafat";
   hotel?: HotelId;
   isHajj?: boolean;
 };
 
+export type Prices = { quad: number; triple: number; double: number };
+
 export type HajjPackage = {
   slug: string;
+  oldSlug: string;
   name: string;
-  brochureTitle: string;
-  badge?: string;
+  recommended?: boolean;
   duration: string;
+  dates: string;
   departure: string;
   return: string;
+  aziziya: boolean;
+  prices: Prices;
   image: string;
+  cardText: string;
+  h1: string;
   summary: string;
   seoTitle: string;
   seoDescription: string;
+  makkahBefore: string;
+  makkahAfter: string;
+  madinah: string;
   itinerary: ItineraryStop[];
   keyHotels: HotelId[];
 };
 
+const hajjStop: ItineraryStop = { dates: "14 to 18 May", stay: "5 days of Hajj", city: "Mina and Arafat", isHajj: true };
+
 export const packages: HajjPackage[] = [
   {
-    slug: "short-platinum-non-shifting",
-    name: "Short Platinum Non Shifting Package",
-    brochureTitle: "Super Deluxe 13 Days Non Shifting Package",
-    badge: "Most Exclusive",
-    duration: "13 to 14 Days",
-    departure: "10th May 2027",
-    return: "23rd May 2027",
+    slug: "platinum-13-days",
+    oldSlug: "short-platinum-non-shifting",
+    name: "Platinum 13",
+    duration: "13 to 14 days",
+    dates: "10 to 23 May 2027",
+    departure: "10 May 2027",
+    return: "23 May 2027",
+    aziziya: false,
+    prices: { quad: 1500000, triple: 1650000, double: 2000000 },
     image: "/images/kaaba.jpg",
+    cardText:
+      "13 to 14 days, 10 to 23 May. No Aziziya stay. Makkah Hotel before Hajj, Hotel Fairmont after, Hotel Biltmore in Madinah.",
+    h1: "Platinum 13: Hajj 2027 in 13 days, with no Aziziya stay",
     summary:
-      "Our most exclusive Hajj: no shifting to Aziziya. Stay in Makkah, perform the 5 days of Hajj from VIP 'A' Category Zone 1 tents, then Hotel Fairmont and Hotel Biltmore (Ex. Oberoi) in Madinah.",
-    seoTitle: "Short Non-Shifting Hajj Package 2027 from Bangalore | 13 Days",
+      "The shortest package. You stay at Makkah Hotel before Hajj, Hotel Fairmont in the Makkah Clock Tower after Hajj, and Hotel Biltmore beside Masjid an-Nabawi in Madinah.",
+    seoTitle: "Platinum 13-Day Hajj Package 2027 from Bangalore | J.S. Tours",
     seoDescription:
-      "Super Deluxe 13–14 day non-shifting Hajj 2027 package from Bangalore. Saudi Airlines, VIP Tents 'A' Category Zone 1, Hotel Fairmont Makkah and Hotel Biltmore (Ex. Oberoi) Madinah. Request a quotation.",
+      "13 days, no Aziziya stay. Makkah Hotel, Fairmont Makkah and Biltmore Madinah. VIP Zone 1 tents. From ₹15,00,000 + GST and TCS.",
+    makkahBefore: "Makkah Hotel (formerly Makkah Hilton)",
+    makkahAfter: "Hotel Fairmont Makkah, 18 to 20 May",
+    madinah: "Hotel Biltmore (formerly Oberoi), 20 to 23 May",
     itinerary: [
-      { dates: "10 May to 14 May", stay: "Stay in Makkah Hotel", days: "04 Days", hotel: "makkah-hotel" },
-      { dates: "14 May to 18 May", stay: "5 Days of Hajj", days: "05 Days", isHajj: true },
-      { dates: "18 May to 20 May", stay: "Hotel Fairmont", days: "02 Days", hotel: "fairmont" },
-      { dates: "20 May to 23 May", stay: "Hotel Biltmore (Ex. Oberoi)", days: "03 Days", hotel: "biltmore" },
+      { dates: "10 to 14 May", stay: "Makkah Hotel (formerly Makkah Hilton)", city: "Makkah", hotel: "makkah-hotel" },
+      hajjStop,
+      { dates: "18 to 20 May", stay: "Hotel Fairmont Makkah", city: "Makkah", hotel: "fairmont" },
+      { dates: "20 to 23 May", stay: "Hotel Biltmore (formerly Oberoi)", city: "Madinah", hotel: "biltmore" },
     ],
     keyHotels: ["fairmont", "biltmore"],
   },
   {
-    slug: "deluxe-platinum-20-days",
-    name: "Deluxe Platinum Package",
-    brochureTitle: "Deluxe 20 Days Package",
-    badge: "Fairmont & Biltmore",
-    duration: "20 to 21 Days",
-    departure: "10th May 2027",
-    return: "30th May 2027",
+    slug: "signature-20-days",
+    oldSlug: "deluxe-platinum-20-days",
+    name: "Signature 20",
+    recommended: true,
+    duration: "20 to 21 days",
+    dates: "10 to 30 May 2027",
+    departure: "10 May 2027",
+    return: "30 May 2027",
+    aziziya: true,
+    prices: { quad: 1125000, triple: 1225000, double: 1325000 },
     image: "/images/masjid-nabawi.jpg",
+    cardText:
+      "20 to 21 days, 10 to 30 May. Six nights at Hotel Fairmont in the Makkah Clock Tower and four at Hotel Biltmore beside Masjid an-Nabawi.",
+    h1: "Signature 20: six nights at the Fairmont, four at the Biltmore",
     summary:
-      "Twenty days with six nights at Hotel Fairmont, steps from Masjid al-Haram, and four nights at Hotel Biltmore (Ex. Oberoi) beside Masjid an-Nabawi, with VIP 'A' Category Zone 1 tents in Mina.",
-    seoTitle: "Deluxe Platinum Hajj Package 2027 from Bangalore | 20 Days",
+      "Our recommended package. After the 5 days of Hajj and two nights in Aziziya, you move to Hotel Fairmont in the Makkah Clock Tower for six nights, then to Hotel Biltmore beside Masjid an-Nabawi for four. The same hotels as Platinum 13, for longer, at a lower price.",
+    seoTitle: "Signature 20-Day Hajj Package 2027 from Bangalore | J.S. Tours",
     seoDescription:
-      "Deluxe Platinum 20–21 day Hajj 2027 package from Bangalore with Hotel Fairmont Makkah, Hotel Biltmore (Ex. Oberoi) Madinah, Saudi Airlines and VIP Tents 'A' Category Zone 1. Request a quotation.",
+      "20 days with six nights at Fairmont Makkah and four at Biltmore Madinah. VIP Zone 1 tents. From ₹11,25,000 + GST and TCS.",
+    makkahBefore: "Aziziya Hotel",
+    makkahAfter: "Aziziya Hotel 18 to 20 May, then Hotel Fairmont Makkah 20 to 26 May",
+    madinah: "Hotel Biltmore (formerly Oberoi), 26 to 30 May",
     itinerary: [
-      { dates: "10 May to 14 May", stay: "Aziziya Hotel", days: "04 Days", hotel: "aziziya" },
-      { dates: "14 May to 18 May", stay: "5 Days of Hajj", days: "05 Days", isHajj: true },
-      { dates: "18 May to 20 May", stay: "Aziziya Hotel", days: "02 Days", hotel: "aziziya" },
-      { dates: "20 May to 26 May", stay: "Hotel Fairmont", days: "06 Days", hotel: "fairmont" },
-      { dates: "26 May to 30 May", stay: "Hotel Biltmore (Ex. Oberoi)", days: "04 Days", hotel: "biltmore" },
+      { dates: "10 to 14 May", stay: "Aziziya Hotel", city: "Makkah", hotel: "aziziya" },
+      hajjStop,
+      { dates: "18 to 20 May", stay: "Aziziya Hotel", city: "Makkah", hotel: "aziziya" },
+      { dates: "20 to 26 May", stay: "Hotel Fairmont Makkah", city: "Makkah", hotel: "fairmont" },
+      { dates: "26 to 30 May", stay: "Hotel Biltmore (formerly Oberoi)", city: "Madinah", hotel: "biltmore" },
     ],
     keyHotels: ["fairmont", "biltmore"],
   },
   {
-    slug: "normal-golden-30-days",
-    name: "Normal Golden Package",
-    brochureTitle: "30 to 32 Days Package",
-    duration: "30 to 32 Days",
-    departure: "10th May 2027",
-    return: "13th June 2027",
-    image: "/images/makkah-clock-tower.jpg",
+    slug: "gold-30-days",
+    oldSlug: "normal-golden-30-days",
+    name: "Gold 30",
+    duration: "30 to 32 days",
+    dates: "10 May to 13 June 2027",
+    departure: "10 May 2027",
+    return: "13 June 2027",
+    aziziya: true,
+    prices: { quad: 1000000, triple: 1050000, double: 1100000 },
+    image: "/images/kaaba.jpg",
+    cardText:
+      "30 to 32 days, 10 May to 13 June. Two weeks at Hotel Makkah Tower and eight nights at Hotel Madina Hilton.",
+    h1: "Gold 30: a longer stay in Makkah and Madinah",
     summary:
-      "An unhurried month in the Haramain: fourteen days at Hotel Makkah Tower (Ex. Hilton) and nine days at Hotel Madina Hilton, with VIP 'A' Category Zone 1 tents for the 5 days of Hajj.",
-    seoTitle: "30 Days Hajj Package 2027 from Bangalore | Normal Golden",
+      "For pilgrims who want more time in the Haramain. Two weeks at Hotel Makkah Tower after Hajj and eight nights at Hotel Madina Hilton, with check-out on the morning of 13 June for the flight home.",
+    seoTitle: "Gold 30-Day Hajj Package 2027 from Bangalore | J.S. Tours",
     seoDescription:
-      "Normal Golden 30–32 day Hajj 2027 package from Bangalore with Hotel Makkah Tower (Ex. Hilton), Hotel Madina Hilton, Saudi Airlines and VIP Tents 'A' Category Zone 1. Request a quotation.",
+      "30 to 32 days. Two weeks at Hotel Makkah Tower, eight nights at Madina Hilton. VIP Zone 1 tents. From ₹10,00,000 + GST and TCS.",
+    makkahBefore: "Aziziya Hotel",
+    makkahAfter: "Aziziya Hotel 18 to 20 May, then Hotel Makkah Tower (formerly Hilton) 20 May to 4 June",
+    madinah: "Hotel Madina Hilton, 4 June to check-out on the morning of 13 June",
     itinerary: [
-      { dates: "10 May to 14 May", stay: "Aziziya Hotel", days: "04 Days", hotel: "aziziya" },
-      { dates: "14 May to 18 May", stay: "5 Days of Hajj", days: "05 Days", isHajj: true },
-      { dates: "18 May to 20 May", stay: "Aziziya Hotel", days: "02 Days", hotel: "aziziya" },
-      { dates: "20 May to 4 June", stay: "Hotel Makkah Tower (Ex. Hilton)", days: "14 Days", hotel: "makkah-tower" },
-      { dates: "4 June to 12 June", stay: "Stay in Hotel Madina Hilton", days: "09 Days", hotel: "madina-hilton" },
+      { dates: "10 to 14 May", stay: "Aziziya Hotel", city: "Makkah", hotel: "aziziya" },
+      hajjStop,
+      { dates: "18 to 20 May", stay: "Aziziya Hotel", city: "Makkah", hotel: "aziziya" },
+      { dates: "20 May to 4 June", stay: "Hotel Makkah Tower (formerly Hilton)", city: "Makkah", hotel: "makkah-tower" },
+      { dates: "4 to 13 June", stay: "Hotel Madina Hilton (check-out morning of 13 June)", city: "Madinah", hotel: "madina-hilton" },
     ],
     keyHotels: ["makkah-tower", "madina-hilton"],
   },
@@ -153,37 +189,69 @@ export function getPackage(slug: string) {
   return packages.find((p) => p.slug === slug);
 }
 
-export const inclusions = [
-  "Hajj Visa Endorsement",
-  "G Class Return Air Ticket",
-  "Fully furnished accommodation at Aziziya, 5 Star Hotels at Makkah and Madina",
-  "Food: Buffet with International Standards served throughout the Period",
-  "Laundry: Unlimited Laundry services",
-  "Ziyarath: Holy places in Makkah & Madinah by A/C Coach with Scholar guidance",
-  "Assistance: The Group Leader will be accompanied with Haji's for entire Journey",
-  "Zam Zam Water can of 5 Litres for each Haji",
-  "Haj Travel Kits",
-  "Transportation from Mina to Makkah for Ziyarat by A/C Coach",
+export const fromPrice = Math.min(...packages.map((p) => p.prices.quad));
+
+export const sharing = [
+  { key: "quad", label: "4 sharing" },
+  { key: "triple", label: "3 sharing" },
+  { key: "double", label: "2 sharing" },
 ] as const;
 
-export const importantNotes = [
-  "The Flight Dates, Hotels are subject to change as per availability.",
-  "Business Class Air Ticket available at additional cost per person, subject to availability.",
-  "Individual Travel by Car should be borne by Hajis as per Haj Ministry of Transportation rates.",
-  "Hajis intending to travel should submit their Original Passports along with 3 Photos each (White Background) with the advance amount.",
-  "Full payments One Month prior to the departure.",
-  "Hajis should submit their Pan Card Copies, Email IDs and Contact Details.",
+export const taxNote = "Prices are per person, plus 5% GST and 2% TCS.";
+
+export const aziziyaNote =
+  "Aziziya rooms are shared 4 or 5 to a room, whatever sharing you book in the hotels. A twin room in Aziziya costs SAR 4,000 extra per person, including for pilgrims on the 2-sharing price.";
+
+export const included = [
+  "Hajj visa endorsement",
+  "Travel insurance",
+  "Return economy flights on Saudi Airlines, with airport transfers",
+  "Hotels as listed for each package",
+  "VIP 'A' Category tents in Mina, Zone 1, for the 5 days of Hajj",
+  "Three meals a day (breakfast, lunch and dinner), hotel buffet of Indian and international dishes",
+  "Unlimited laundry",
+  "Ziyarat of holy places in Makkah and Madinah by A/C coach",
+  "A/C coach from Mina to Makkah",
+  "Group leader for the full journey: Abdur Rahman, partner, with over 20 years of Hajj experience",
+  "A doctor travels with the group",
+  "5 litres of Zamzam and a Hajj travel kit per pilgrim",
+  "Pre-Hajj meeting in Bangalore about a month before departure: a scholar explains every ritual, followed by lunch",
 ] as const;
 
-export const addOns = [
-  { title: "Business Class", text: "Business Class in Saudi Airlines, if available, at an extra cost per person." },
-  { title: "Kidana Upgrade", text: "Kidana accommodation in Mina at an extra cost per person." },
-  { title: "Private GMC for Hajj", text: "Separate GMC transport for the 5 Days of Hajj at an extra cost." },
+export const notIncluded = [
+  "GST 5% and TCS 2%",
+  "Qurbani: SAR 750 per person, arranged on request",
+  "Twin room in Aziziya: SAR 4,000 per person",
+  "Business Class: ₹95,000 per person, subject to availability",
+  "Kidana tents: Saudi authorities do not currently allow Kidana bookings for Indian nationals. J.S. Tours will reserve if approval comes",
+  "Private car for the 5 days of Hajj: at Saudi Ministry of Hajj transport rates",
+  "Wheelchair: bring one from Bangalore or buy one in Saudi Arabia",
+  "Personal expenses and excess baggage",
 ] as const;
 
-export const commonFacts = [
-  { label: "Departure", value: "10th May 2027" },
-  { label: "Flight", value: "Saudi Airlines" },
-  { label: "Mina Tents", value: "VIP 'A' Category Zone 1" },
-  { label: "Sharing", value: "2, 3 or 4 in a room" },
+export function extrasFor(pkg: HajjPackage) {
+  return [
+    { title: "Qurbani", price: "SAR 750 per person", text: "Arranged on request." },
+    ...(pkg.aziziya
+      ? [{ title: "Twin room in Aziziya", price: "SAR 4,000 per person", text: "Applies on the 2-sharing price too." }]
+      : []),
+    { title: "Business Class", price: "₹95,000 per person", text: "Saudi Airlines, subject to availability." },
+    {
+      title: "Kidana tents",
+      price: "Not available now",
+      text: "Saudi authorities do not currently allow Kidana bookings for Indian nationals. We will reserve if approval comes.",
+    },
+    { title: "Private car for the 5 days of Hajj", price: "Ministry rates", text: "At Saudi Ministry of Hajj transport rates." },
+  ];
+}
+
+export const bookingSteps = [
+  { title: "Enquire", text: "WhatsApp or call +91 90199 11662, or fill the form. We reply the same day." },
+  { title: "Choose", text: "Visit our Cunningham Road office or speak with us on a call to pick your package and room sharing." },
+  {
+    title: "Reserve your seat",
+    text: "Pay the advance of ₹8,56,000 per person and hand over your original passport (valid until at least 31 December 2027) and 3 photos on a white background.",
+  },
+  { title: "Complete payment", text: "Full payment one month before departure. Share your PAN card copy, email and phone number." },
+  { title: "Prepare", text: "Attend our pre-Hajj meeting in Bangalore and get your meningococcal vaccination. Depart on 10 May 2027." },
 ] as const;

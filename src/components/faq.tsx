@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { JsonLd } from "./json-ld";
 import type { Faq as FaqItem } from "@/lib/faqs";
@@ -12,7 +13,17 @@ export function Faq({ items, withSchema = true }: { items: FaqItem[]; withSchema
             {f.q}
             <ChevronDown className="size-5 shrink-0 text-gold-600 transition group-open:rotate-180" />
           </summary>
-          <p className="pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
+          <p className="pb-5 text-[15px] leading-relaxed text-muted">
+            {f.a}
+            {f.link && (
+              <>
+                {" "}
+                <Link href={f.link.href} className="font-semibold text-green-700 underline underline-offset-2">
+                  {f.link.label}
+                </Link>
+              </>
+            )}
+          </p>
         </details>
       ))}
       {withSchema && (

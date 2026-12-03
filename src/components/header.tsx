@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronDown, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { WhatsAppButton } from "./cta";
 import { Logo } from "./logo";
-import { QuoteButton } from "./quote";
 import { packages } from "@/lib/packages";
-import { nav, site } from "@/lib/site";
+import { inr, nav, site } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
@@ -24,23 +24,20 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="relative bg-green-950 text-[12px] text-white/80">
+      <div className="relative hidden bg-green-950 text-sm text-white/80 md:block">
         <div className="gold-hairline absolute inset-x-0 bottom-0" />
         <div className="container-x flex h-9 items-center justify-between gap-4">
-          <p className="flex items-center gap-2 truncate">
+          <p className="flex items-center gap-2">
             <ShieldCheck className="size-3.5 shrink-0 text-gold-400" />
-            <span className="truncate">
-              Govt. of India approved Hajj Group Organiser · <span className="text-gold-400">Hajj 2027 bookings open</span>
-            </span>
+            Govt. of India approved Hajj Group Organiser for Haj 2027 ·{" "}
+            <span className="text-gold-400">Reg. No. {site.registration.short}</span>
           </p>
-          <a href={site.phone.href} className="hidden items-center gap-1.5 hover:text-white sm:flex">
-            <Phone className="size-3.5 text-gold-400" /> {site.phone.label}
-          </a>
+          <p className="hidden text-gold-400 lg:block">Last date to book: {site.bookBy}</p>
         </div>
       </div>
 
       <div className={`border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? "border-line shadow-sm" : "border-transparent"}`}>
-        <div className="container-x flex h-[72px] items-center justify-between gap-6">
+        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
           <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -61,7 +58,9 @@ export function Header() {
                           <li key={p.slug}>
                             <Link href={`/hajj-packages-2027/${p.slug}`} className="block rounded-lg px-3 py-2.5 hover:bg-mint-50">
                               <span className="block font-semibold text-green-800">{p.name}</span>
-                              <span className="block text-xs text-muted">{p.duration} · 10 May – {p.return.replace(" 2027", "")}</span>
+                              <span className="block text-sm text-muted">
+                                {p.duration} · from {inr(p.prices.quad)}
+                              </span>
                             </Link>
                           </li>
                         ))}
@@ -83,10 +82,25 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <QuoteButton className="hidden sm:inline-flex">Request Quotation</QuoteButton>
+            <span className="hidden md:block">
+              <WhatsAppButton>WhatsApp</WhatsAppButton>
+            </span>
+            <a
+              href={site.phone.href}
+              className="hidden min-h-11 items-center gap-2 rounded-lg border border-green-700 px-4 text-sm font-semibold text-green-700 transition hover:bg-green-700 hover:text-white xl:inline-flex"
+            >
+              <Phone className="size-4" /> Call {site.phone.label}
+            </a>
+            <a
+              href={site.phone.href}
+              aria-label={`Call ${site.phone.label}`}
+              className="flex size-11 items-center justify-center rounded-lg text-green-800 xl:hidden"
+            >
+              <Phone className="size-5" />
+            </a>
             <button
               type="button"
-              className="rounded-lg p-2 text-green-800 lg:hidden"
+              className="flex size-11 items-center justify-center rounded-lg text-green-800 lg:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}

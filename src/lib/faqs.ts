@@ -1,40 +1,88 @@
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; link?: { href: string; label: string } };
 
 export const faqs: Faq[] = [
   {
-    q: "Is J.S. Tours & Travels an approved Hajj Group Organiser?",
-    a: "Yes. Alhamdulillah, J.S. Tours & Travels has been selected as an Eligible Hajj Group Organiser (HGO) for Hajj 2027, approved by the Ministry of Minority Affairs, Govt of India. We have been serving Hujjaj from Bangalore for more than a decade.",
+    q: "Is J.S. Tours & Travels a Government-approved Hajj Group Organiser?",
+    a: "Yes. The Ministry of Minority Affairs, Govt. of India, has issued us a Certificate of Eligibility as a Haj Group Organiser for Haj 2027, Reg. No. KA03760827/Cat-II/28148/2027. We are also listed in the Ministry's notice on the selection of HGOs for Haj 2027, dated 26 September 2026.",
   },
   {
-    q: "When do the Hajj 2027 packages depart from Bangalore?",
-    a: "All Hajj 2027 packages depart on 10th May 2027 on Saudi Airlines. The Short Platinum Non Shifting Package returns on 23rd May, the Deluxe Platinum Package on 30th May and the Normal Golden Package on 13th June 2027. Flight dates and hotels are subject to change as per availability.",
+    q: "Which package should I choose?",
+    a: "Signature 20 gives you six nights at Hotel Fairmont Makkah and four at Hotel Biltmore Madinah, and suits most families. Platinum 13 is the shortest, with no Aziziya stay. Gold 30 gives you the longest time in Makkah and Madinah.",
   },
   {
-    q: "Which hotels do you use in Makkah and Madinah?",
-    a: "Our Platinum packages use Hotel Fairmont in Makkah, inside the Makkah Clock Tower complex overlooking Masjid al-Haram, and Hotel Biltmore (Ex. Oberoi) in Madinah beside Masjid an-Nabawi. The Normal Golden Package uses Hotel Makkah Tower (Ex. Hilton) and Hotel Madina Hilton.",
+    q: "Which hotels does each package use?",
+    a: "Platinum 13: Makkah Hotel (formerly Makkah Hilton), Hotel Fairmont Makkah, Hotel Biltmore Madinah. Signature 20: Aziziya Hotel, Hotel Fairmont Makkah, Hotel Biltmore Madinah. Gold 30: Aziziya Hotel, Hotel Makkah Tower, Hotel Madina Hilton.",
   },
   {
-    q: "What category of tents do you provide in Mina?",
-    a: "All our Hajj 2027 packages include VIP Tents 'A' Category in Zone 1 for the 5 days of Hajj. A Kidana upgrade is available at an additional cost.",
+    q: "How many people share a room in Aziziya?",
+    a: "4 or 5 to a room, on every package with an Aziziya stay. A twin room in Aziziya costs SAR 4,000 extra per person. This applies even if you book the 2-sharing price.",
   },
   {
-    q: "What is a non-shifting Hajj package?",
-    a: "In a non-shifting package you do not move to Aziziya before and after the days of Hajj. Our Short Platinum Non Shifting Package keeps you in Makkah, then Hotel Fairmont and Hotel Biltmore (Ex. Oberoi), completing Hajj in 13 to 14 days.",
+    q: "When do we fly, and from where?",
+    a: "Saudi Airlines, direct from Bengaluru to Jeddah on 10 May 2027. The return flight leaves from Madinah or Jeddah. Airport transfers are included.",
   },
   {
-    q: "What is included in the Hajj package?",
-    a: "Hajj visa endorsement, G class return air ticket, fully furnished accommodation at Aziziya and 5 star hotels in Makkah and Madinah, international-standard buffet meals throughout, unlimited laundry, Ziyarat of holy places by A/C coach with scholar guidance, a group leader for the entire journey, 5 litres of Zamzam water per Haji, a Haj travel kit and A/C coach transport from Mina to Makkah.",
+    q: "What are the expected Hajj 2027 dates?",
+    a: "8 Dhul Hijjah is expected on 14 May 2027 and the Day of Arafah on 15 May 2027, subject to moon sighting.",
   },
   {
-    q: "What documents are required to book?",
-    a: "Hajis should submit their original passport along with 3 photos each (white background) and the advance amount, plus PAN card copies, email IDs and contact details. Full payment is due one month prior to departure.",
+    q: "What tents do you provide in Mina?",
+    a: "VIP 'A' category tents in Zone 1, on every package.",
   },
   {
-    q: "Can I upgrade to Business Class?",
-    a: "Yes. Business Class on Saudi Airlines is available at an additional cost per person, subject to availability. A separate GMC vehicle for the 5 days of Hajj can also be arranged at an extra cost.",
+    q: "Is Kidana available?",
+    a: "Saudi authorities do not currently allow Kidana bookings for Indian nationals. If they approve it, we will reserve on request.",
   },
   {
-    q: "How do I get the price for a package?",
-    a: "Click “Request Quotation” on any package and share your name, email and phone number. We will email you the package details right away and our team will contact you with a personalised quotation for 2, 3 or 4 sharing.",
+    q: "Is Qurbani included?",
+    a: "No. We arrange it on request for SAR 750 per person.",
+  },
+  {
+    q: "What is included in the price?",
+    a: "Hajj visa, travel insurance, return flights with transfers, hotels, VIP tents, three buffet meals a day, unlimited laundry, Ziyarat by A/C coach, a group leader, a doctor with the group, 5 litres of Zamzam and a Hajj kit.",
+  },
+  {
+    q: "What taxes apply?",
+    a: "GST at 5% and TCS at 2% on the package price.",
+  },
+  {
+    q: "How do I book, and what do I pay?",
+    a: "An advance of ₹8,56,000 per person with your original passport and 3 photos on a white background. Full payment one month before departure. We also need your PAN card copy, email and phone number.",
+  },
+  {
+    q: "What is the last date to book?",
+    a: "28 January 2027. Saudi Arabia sets this as the deadline for uploading pilgrim data, and seats close earlier if they sell out.",
+  },
+  {
+    q: "What is your refund policy?",
+    a: "Before your Hajj visa is granted, we deduct ₹50,000 per person and refund the rest. After the visa is granted, we deduct ₹1,00,000 per person. From 45 days before departure (26 March 2027), there is no refund.",
+    link: { href: "/refund-policy", label: "Read the full refund policy" },
+  },
+  {
+    q: "Which documents and vaccines do I need?",
+    a: "A machine-readable passport valid until at least 31 December 2027, 3 photos on a white background, your PAN card, and the meningococcal ACWY vaccination, which Saudi Arabia makes mandatory for Hajj.",
+  },
+  {
+    q: "Do women need a mahram?",
+    a: "Yes. We do not accept women travelling without a mahram.",
+  },
+  {
+    q: "Do you support elderly pilgrims?",
+    a: "A doctor travels with the group and we arrange rooms near the lift on request. Please bring a wheelchair from Bangalore or buy one in Saudi Arabia.",
+  },
+  {
+    q: "Is there training before Hajj?",
+    a: "Yes. About a month before departure we hold a pre-Hajj meeting in Bangalore. A scholar explains every ritual, followed by lunch.",
+  },
+  {
+    q: "Who leads the group?",
+    a: "Abdur Rahman, a partner at J.S. Tours with over 20 years of Hajj experience, travels with the group from Bangalore and back.",
+  },
+  {
+    q: "How do I pay safely?",
+    a: "We share bank details only on a verified call from our office numbers. Never pay anyone who contacts you from another number.",
   },
 ];
+
+// Home page preview: approval, packages and hotels, Aziziya rooms, payment, women and mahram, documents.
+export const homeFaqs = [0, 2, 3, 11, 15, 14].map((i) => faqs[i]);

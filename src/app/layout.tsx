@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@/components/analytics";
+import { EnquiryProvider } from "@/components/enquiry";
 import { Footer } from "@/components/footer";
 import { FloatingCta } from "@/components/floating-cta";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
-import { QuoteProvider } from "@/components/quote";
+import { fromPrice } from "@/lib/packages";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -14,7 +16,7 @@ const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["4
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Premium Hajj Packages 2027 from Bangalore | J.S. Tours & Travels",
+    default: "Hajj Packages 2027 from Bangalore | J.S. Tours & Travels",
     template: "%s | J.S. Tours & Travels",
   },
   description: site.description,
@@ -25,9 +27,10 @@ export const metadata: Metadata = {
     "premium Hajj package India",
     "VIP Hajj package Bangalore",
     "Hajj Group Organiser Karnataka",
-    "non shifting Hajj package",
+    "Hajj package price 2027",
     "Fairmont Makkah Hajj package",
     "short Hajj package",
+    "Hajj without Aziziya",
     "Hajj tour operator Bangalore",
   ],
   alternates: { canonical: "/" },
@@ -36,7 +39,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
-    title: "Premium Hajj Packages 2027 from Bangalore | J.S. Tours & Travels",
+    title: "Hajj Packages 2027 from Bangalore | J.S. Tours & Travels",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -60,9 +63,13 @@ const organizationLd = {
   url: site.url,
   logo: `${site.url}/images/logo.jpg`,
   image: `${site.url}/images/kaaba.jpg`,
-  telephone: site.phone.href.replace("tel:", ""),
+  telephone: site.phone.e164,
   email: site.emails[0],
   taxID: site.gstin,
+  foundingDate: site.foundingDate,
+  priceRange: `From ₹${fromPrice.toLocaleString("en-IN")} per person`,
+  geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
+  hasMap: site.mapLink,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -72,14 +79,15 @@ const organizationLd = {
     addressCountry: site.address.country,
   },
   areaServed: [{ "@type": "State", name: "Karnataka" }, { "@type": "Country", name: "India" }],
-  contactPoint: site.contacts.map((c) => ({
+  contactPoint: {
     "@type": "ContactPoint",
-    name: c.name,
-    telephone: c.href.replace("tel:", ""),
+    telephone: site.phone.e164,
     contactType: "sales",
     areaServed: "IN",
     availableLanguage: ["English", "Urdu", "Hindi", "Kannada"],
-  })),
+  },
+  // TODO: openingHoursSpecification once J.S. Tours confirms office hours;
+  // sameAs once the Google Business Profile, Instagram, Facebook and YouTube links are shared.
   knowsAbout: ["Hajj", "Umrah", "Ziyarat", "Hajj Group Organiser"],
 };
 
@@ -103,14 +111,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <QuoteProvider>
+        <EnquiryProvider>
           <Header />
           <main id="main" className="flex-1">
             {children}
           </main>
           <Footer />
           <FloatingCta />
-        </QuoteProvider>
+        </EnquiryProvider>
+        <Analytics />
         <JsonLd data={[organizationLd, websiteLd]} />
       </body>
     </html>

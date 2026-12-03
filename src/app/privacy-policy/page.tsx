@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `How ${site.name} collects and uses the information you share when requesting a Hajj quotation.`,
+  description: `How ${site.name} collects and uses the information you share when you enquire about Hajj.`,
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -20,13 +20,21 @@ export default function PrivacyPage() {
           </p>
           <h2>Information we collect</h2>
           <p>
-            When you request a quotation, we collect your name, email address and phone number, along with the package you
-            enquired about. We do not collect payment information on this website.
+            When you send an enquiry, we collect your name and WhatsApp number, and, if you choose to give them, your email
+            address, the package you are interested in and the number of travellers. We also record the page you enquired
+            from and the advertising campaign that brought you to us, if any. We do not collect payment information on this
+            website.
           </p>
           <h2>How we use it</h2>
           <p>
             We use your details only to send you the package information you requested and to contact you about your Hajj or
             Umrah enquiry. We do not sell or share your information with third parties for marketing.
+          </p>
+          <h2>Analytics and advertising</h2>
+          <p>
+            We use Google Analytics, the Google Ads tag and the Meta pixel to understand how visitors use the site and to show
+            our ads to people who have visited it. These services set cookies in your browser. You can block or delete these
+            cookies in your browser settings.
           </p>
           <h2>Payments and security</h2>
           <p>

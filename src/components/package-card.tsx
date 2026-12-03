@@ -1,27 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BedDouble, CalendarDays, Plane, Tent } from "lucide-react";
-import { QuoteButton } from "./quote";
+import { ArrowRight, BedDouble, CalendarDays, Tent } from "lucide-react";
+import { WhatsAppButton, packageWhatsAppMessage } from "./cta";
 import { hotels, type HajjPackage } from "@/lib/packages";
+import { inr } from "@/lib/site";
 
 export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; priority?: boolean }) {
   const href = `/hajj-packages-2027/${pkg.slug}`;
+  const stayHotels = [...new Set(pkg.itinerary.flatMap((s) => (s.hotel && s.hotel !== "aziziya" ? [s.hotel] : [])))];
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl">
-      <Link href={href} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden="true">
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white shadow-card transition hover:-translate-y-1 hover:shadow-xl ${
+        pkg.recommended ? "border-gold-500 ring-2 ring-gold-400/60" : "border-line"
+      }`}
+    >
+      <Link href={href} className="relative block aspect-[16/10] overflow-hidden" tabIndex={-1} aria-hidden="true">
         <Image
           src={pkg.image}
           alt=""
           fill
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition duration-700 group-hover:scale-105"
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-[50%_55%] transition duration-700 group-hover:scale-105"
           priority={priority}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-green-950/80 via-green-950/10 to-transparent" />
-        {pkg.badge && (
-          <span className="absolute left-4 top-4 rounded-full bg-gold-metal px-3 py-1 text-xs font-bold">
-            {pkg.badge}
-          </span>
+        {pkg.recommended && (
+          <span className="absolute left-4 top-4 rounded-full bg-gold-metal px-3 py-1 text-sm font-bold">Recommended</span>
         )}
         <span className="absolute bottom-4 left-4 rounded-md bg-white/15 px-2.5 py-1 text-sm font-semibold text-white backdrop-blur">
           {pkg.duration}
@@ -29,42 +33,43 @@ export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; prior
       </Link>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-bold text-green-800">
+        <h3 className="text-2xl font-bold text-green-800">
           <Link href={href} className="hover:underline">
             {pkg.name}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-gold-600">{pkg.brochureTitle}</p>
+        <p className="mt-1 text-sm font-medium text-gold-600">{pkg.aziziya ? "Includes Aziziya stay" : "No Aziziya stay"}</p>
 
-        <ul className="mt-5 space-y-2.5 text-sm text-ink">
+        <ul className="mt-5 space-y-2.5 text-[15px] text-ink">
           <li className="flex gap-2.5">
             <CalendarDays className="mt-0.5 size-4 shrink-0 text-green-600" />
-            Departure 10th May · Return {pkg.return.replace(" 2027", "")}
+            {pkg.dates}
           </li>
           <li className="flex gap-2.5">
             <BedDouble className="mt-0.5 size-4 shrink-0 text-green-600" />
-            {pkg.keyHotels.map((h) => hotels[h].name).join(" · ")}
+            {stayHotels.map((h) => hotels[h].name.replace(/ \(formerly [^)]+\)|, Madinah/g, "")).join(" · ")}
           </li>
           <li className="flex gap-2.5">
             <Tent className="mt-0.5 size-4 shrink-0 text-green-600" />
-            VIP Tents &apos;A&apos; Category Zone 1
-          </li>
-          <li className="flex gap-2.5">
-            <Plane className="mt-0.5 size-4 shrink-0 text-green-600" />
-            Saudi Airlines
+            VIP &apos;A&apos; Category tents, Zone 1
           </li>
         </ul>
 
-        <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
-          <Link
-            href={href}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-green-700 px-4 py-3 text-sm font-semibold text-green-700 transition hover:bg-mint-50"
-          >
-            Itinerary <ArrowRight className="size-4" />
-          </Link>
-          <QuoteButton packageSlug={pkg.slug} className="px-3">
-            Get Quote
-          </QuoteButton>
+        <div className="mt-auto pt-6">
+          <p className="text-sm text-muted">From, per person (4 sharing)</p>
+          <p className="text-3xl font-bold text-green-900">{inr(pkg.prices.quad)}</p>
+          <p className="text-sm text-muted">plus 5% GST and 2% TCS</p>
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <Link
+              href={href}
+              className="inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-green-700 px-3 py-3 text-sm font-semibold text-green-700 transition hover:bg-mint-50"
+            >
+              View package <ArrowRight className="size-4" />
+            </Link>
+            <WhatsAppButton message={packageWhatsAppMessage(pkg.name)} className="px-3">
+              WhatsApp
+            </WhatsAppButton>
+          </div>
         </div>
       </div>
     </article>

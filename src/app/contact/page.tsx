@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppButton } from "@/components/cta";
+import { EnquiryButton } from "@/components/enquiry";
 import { PageHero } from "@/components/page-hero";
-import { QuoteButton } from "@/components/quote";
-import { fullAddress, site, whatsappLink } from "@/lib/site";
+import { fullAddress, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us | Hajj Office on Cunningham Road, Bangalore",
@@ -21,7 +22,7 @@ export default function ContactPage() {
             Speak to Our <span className="text-gold-gradient">Hajj Team</span>
           </>
         }
-        intro="Visit our office on Cunningham Road, call us, or request a quotation and we will reach out to you."
+        intro="WhatsApp or call +91 90199 11662, or visit our office on Cunningham Road. We reply the same day."
       />
 
       <section className="py-16 lg:py-24">
@@ -50,7 +51,7 @@ export default function ContactPage() {
                   <a href={site.phone.href} className="font-semibold text-green-700 hover:underline">
                     {site.phone.label}
                   </a>{" "}
-                  <span className="text-muted">· Office</span>
+                  <span className="text-muted">· Main line and WhatsApp</span>
                 </li>
                 {site.contacts.map((c) => (
                   <li key={c.name}>
@@ -79,15 +80,10 @@ export default function ContactPage() {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <QuoteButton className="px-6 py-3.5">Request Quotation</QuoteButton>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1f9d55] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#188a49]"
-              >
-                <MessageCircle className="size-4" /> WhatsApp
-              </a>
+              <WhatsAppButton className="px-6 py-3.5" />
+              <EnquiryButton variant="outline" className="px-6 py-3.5">
+                Send an enquiry
+              </EnquiryButton>
             </div>
           </div>
 
