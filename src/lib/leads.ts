@@ -21,7 +21,8 @@ type Channel = { name: string; ok: boolean };
 const istNow = () => {
   const d = new Date();
   return {
-    date: d.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }),
+    // YYYY-MM-DD, which Sheets never confuses for a US month/day date.
+    date: d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }),
     time: d.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour12: false }),
   };
 };
@@ -48,6 +49,12 @@ async function sendEmails(lead: Lead, pkg: HajjPackage | undefined): Promise<Cha
 }
 
 /**
+ * Sheets treats values starting with = + - @ as formulas: "+91 …" shows #ERROR!, and a visitor
+ * could type a formula into a field. A leading apostrophe makes Sheets store the value as text.
+ */
+const asSheetText = (v: string) => (/^[=+\-@]/.test(v) ? `'${v}` : v);
+
+/**
  * Appends a row to the leads Google Sheet through an Apps Script web app
  * (see docs/leads-sheet.gs for the script to deploy).
  */
@@ -63,18 +70,22 @@ async function appendToSheet(lead: Lead, pkg: HajjPackage | undefined): Promise<
         secret: process.env.LEADS_SHEET_SECRET ?? "",
         date,
         time,
-        name: lead.name,
-        phone: lead.phone,
-        email: lead.email ?? "",
-        package: pkg?.name ?? "",
-        travellers: lead.travellers ?? "",
-        form: lead.form,
-        page: lead.page,
-        bestTime: lead.bestTime ?? "",
-        interest: lead.interest ?? "",
-        utmSource: lead.utmSource ?? "",
-        utmMedium: lead.utmMedium ?? "",
-        utmCampaign: lead.utmCampaign ?? "",
+        ...Object.fromEntries(
+          Object.entries({
+            name: lead.name,
+            phone: lead.phone,
+            email: lead.email ?? "",
+            package: pkg?.name ?? "",
+            travellers: lead.travellers ?? "",
+            form: lead.form,
+            page: lead.page,
+            bestTime: lead.bestTime ?? "",
+            interest: lead.interest ?? "",
+            utmSource: lead.utmSource ?? "",
+            utmMedium: lead.utmMedium ?? "",
+            utmCampaign: lead.utmCampaign ?? "",
+          }).map(([k, v]) => [k, asSheetText(v)]),
+        ),
       }),
       redirect: "follow",
     });
