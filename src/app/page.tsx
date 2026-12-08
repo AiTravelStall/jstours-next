@@ -171,8 +171,14 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[17rem] pt-14 md:max-w-md lg:max-w-none">
-            <p lang="ar" dir="rtl" className="absolute right-0 top-0 font-arabic text-3xl text-gold-400/90 sm:text-4xl">
+          <div className="relative mx-auto w-full max-w-[17rem] md:max-w-md lg:max-w-none">
+            {/* Same width and alignment as the Kaaba arch, so the Talbiyah is centred over it at every size.
+                Generous line height keeps every diacritic clear. */}
+            <p
+              lang="ar"
+              dir="rtl"
+              className="mb-9 w-full text-center font-arabic text-3xl leading-[1.8] text-gold-400/90 sm:text-4xl md:ml-auto md:mr-0 md:w-[78%]"
+            >
               لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ
             </p>
             <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden arch border-[3px] border-gold-400 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] outline outline-1 outline-offset-8 outline-gold-500/40 md:ml-auto md:mr-0 md:w-[78%]">
