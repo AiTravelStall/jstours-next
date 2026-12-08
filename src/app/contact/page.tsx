@@ -38,7 +38,7 @@ export default function ContactPage() {
                 <br />
                 {fullAddress}
               </address>
-              <a href={site.mapLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-green-700 hover:underline">
+              <a href={site.mapLink} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-green-700 hover:underline">
                 Get directions →
               </a>
             </div>
@@ -47,16 +47,16 @@ export default function ContactPage() {
               <h2 className="flex items-center gap-2 font-bold text-green-900">
                 <Phone className="size-5 text-gold-600" /> Call
               </h2>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-2 text-sm">
                 <li>
-                  <a href={site.phone.href} className="font-semibold text-green-700 hover:underline">
+                  <a href={site.phone.href} className="inline-flex min-h-11 items-center font-semibold text-green-700 hover:underline">
                     {site.phone.label}
                   </a>{" "}
                   <span className="text-muted">· Main line and WhatsApp</span>
                 </li>
                 {site.contacts.map((c) => (
                   <li key={c.name}>
-                    <a href={c.href} className="font-semibold text-green-700 hover:underline">
+                    <a href={c.href} className="inline-flex min-h-11 items-center font-semibold text-green-700 hover:underline">
                       {c.phone}
                     </a>{" "}
                     <span className="text-muted">· {c.name}</span>
@@ -69,10 +69,10 @@ export default function ContactPage() {
               <h2 className="flex items-center gap-2 font-bold text-green-900">
                 <Mail className="size-5 text-gold-600" /> Email
               </h2>
-              <ul className="mt-3 space-y-2 text-sm">
+              <ul className="mt-2 text-sm">
                 {site.emails.map((e) => (
                   <li key={e}>
-                    <a href={`mailto:${e}`} className="font-semibold text-green-700 hover:underline">
+                    <a href={`mailto:${e}`} className="inline-flex min-h-11 items-center font-semibold text-green-700 hover:underline">
                       {e}
                     </a>
                   </li>

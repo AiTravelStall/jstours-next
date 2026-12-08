@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { BedDouble, CalendarDays, MapPin } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
+import { HotelPhoto } from "@/components/hotel-photo";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { hotelDetails, hotels, staysAt, type HotelId } from "@/lib/packages";
@@ -47,51 +47,45 @@ export default function HotelsPage() {
           return (
             <section key={id} id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28 grid items-center gap-6 md:grid-cols-2 md:gap-10">
               <div className={`relative aspect-[16/10] overflow-hidden rounded-2xl shadow-card ${i % 2 ? "md:order-2" : ""}`}>
-                <Image
-                  src={h.image}
-                  alt={h.city === "Madinah" ? "Masjid an-Nabawi, Madinah" : "The Kaaba at Masjid al-Haram, Makkah"}
-                  fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover object-[50%_55%]"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-gold-metal px-3 py-1 text-sm font-bold">{h.city}</span>
+                <HotelPhoto hotel={h} sizes="(min-width: 768px) 50vw, 100vw" />
+                <span className="pill pill-gold absolute left-4 top-4">{h.city}</span>
               </div>
               <div>
                 <h2 id={`${id}-title`} className="text-2xl font-bold text-green-900 sm:text-3xl">
                   {h.name}
                 </h2>
                 <dl className="mt-5 space-y-4 text-[15px] leading-relaxed lg:text-base">
-                  <div className="flex gap-3">
-                    <MapPin className="mt-1 size-5 shrink-0 text-gold-600" />
-                    <div>
-                      <dt className="font-semibold text-green-900">Location</dt>
-                      <dd className="text-muted">{d.location}</dd>
-                    </div>
+                  <div>
+                    <dt className="flex items-center gap-3 font-semibold text-green-900">
+                      <MapPin className="size-5 shrink-0 text-gold-600" aria-hidden="true" />
+                      Location
+                    </dt>
+                    <dd className="pl-8 text-muted">{d.location}</dd>
                   </div>
-                  <div className="flex gap-3">
-                    <CalendarDays className="mt-1 size-5 shrink-0 text-gold-600" />
-                    <div>
-                      <dt className="font-semibold text-green-900">Packages and dates</dt>
-                      <dd>
-                        <ul className="text-muted">
-                          {stays.map((s) => (
-                            <li key={s.pkg.slug + s.dates}>
-                              <Link href={`/hajj-packages-2027/${s.pkg.slug}`} className="font-semibold text-green-700 underline underline-offset-2">
-                                {s.pkg.name}
-                              </Link>
-                              : {s.dates} 2027
-                            </li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
+                  <div>
+                    <dt className="flex items-center gap-3 font-semibold text-green-900">
+                      <CalendarDays className="size-5 shrink-0 text-gold-600" aria-hidden="true" />
+                      Packages and dates
+                    </dt>
+                    <dd className="pl-8">
+                      <ul className="text-muted">
+                        {stays.map((s) => (
+                          <li key={s.pkg.slug + s.dates}>
+                            <Link href={`/hajj-packages-2027/${s.pkg.slug}`} className="font-semibold text-green-700 underline underline-offset-2">
+                              {s.pkg.name}
+                            </Link>
+                            : {s.dates} 2027
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
                   </div>
-                  <div className="flex gap-3">
-                    <BedDouble className="mt-1 size-5 shrink-0 text-gold-600" />
-                    <div>
-                      <dt className="font-semibold text-green-900">Room sharing</dt>
-                      <dd className="text-muted">{d.sharing}</dd>
-                    </div>
+                  <div>
+                    <dt className="flex items-center gap-3 font-semibold text-green-900">
+                      <BedDouble className="size-5 shrink-0 text-gold-600" aria-hidden="true" />
+                      Room sharing
+                    </dt>
+                    <dd className="pl-8 text-muted">{d.sharing}</dd>
                   </div>
                 </dl>
               </div>

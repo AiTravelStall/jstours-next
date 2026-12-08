@@ -1,7 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { rememberUtm, track } from "@/lib/track";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -13,6 +14,17 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
  * parameters for forms, and fires whatsapp_click / call_click for every matching link.
  */
 export function Analytics() {
+  const pathname = usePathname();
+  const firstPath = useRef(pathname);
+
+  // In-app navigations don't reload the page, so tell the Meta pixel about each new page.
+  // (GA4 tracks these itself through enhanced measurement's history-change page views.)
+  useEffect(() => {
+    if (pathname === firstPath.current) return;
+    firstPath.current = "";
+    window.fbq?.("track", "PageView");
+  }, [pathname]);
+
   useEffect(() => {
     rememberUtm();
     const onClick = (e: MouseEvent) => {

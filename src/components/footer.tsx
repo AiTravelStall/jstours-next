@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FileCheck2, Mail, MapPin, Phone } from "lucide-react";
+import { FooterInterest } from "./footer-interest";
 import { Logo } from "./logo";
 import { StarPattern } from "./ornaments";
 import { Year } from "./year";
@@ -78,6 +79,7 @@ export function Footer() {
           </address>
         </div>
       </div>
+      <FooterInterest />
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>

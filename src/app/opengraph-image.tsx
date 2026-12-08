@@ -7,7 +7,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const kaaba = await readFile(join(process.cwd(), "public/images/kaaba.jpg"));
+  // A 900px copy of the homepage Kaaba illustration keeps the generated PNG small enough for WhatsApp previews.
+  const kaaba = await readFile(join(process.cwd(), "public/images/ai/kaaba-portrait-og.jpg"));
   const src = `data:image/jpeg;base64,${kaaba.toString("base64")}`;
 
   return new ImageResponse(

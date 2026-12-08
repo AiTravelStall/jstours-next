@@ -33,10 +33,13 @@ export default function PackagesPage() {
         </div>
       </PageHero>
 
-      <section className="py-14 lg:py-20">
+      <section aria-labelledby="all-packages" className="py-14 lg:py-20">
+        <h2 id="all-packages" className="sr-only">
+          The three Hajj 2027 packages
+        </h2>
         <div className="container-x grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {packages.map((p, i) => (
-            <PackageCard key={p.slug} pkg={p} priority={i === 0} />
+          {packages.map((p) => (
+            <PackageCard key={p.slug} pkg={p} />
           ))}
         </div>
       </section>

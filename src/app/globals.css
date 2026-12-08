@@ -11,7 +11,7 @@
   --color-mint-100: #e5eee8;
   --color-mint-50: #f4f7f4;
   /* Champagne gold */
-  --color-gold-600: #9c7a3c;
+  --color-gold-600: #856629; /* darker gold for text on light backgrounds: 5:1 contrast (WCAG AA) */
   --color-gold-500: #c5a265;
   --color-gold-400: #dcc08a;
   --color-gold-200: #efe2c4;
@@ -103,6 +103,28 @@ dialog::backdrop {
 @utility gold-hairline {
   background-image: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
   height: 1px;
+}
+
+/* One badge style site-wide (design fix P6): .pill plus a colour. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+
+@utility pill-gold {
+  background: linear-gradient(135deg, #e9d29c, var(--color-gold-500) 45%, #a98543);
+  color: var(--color-green-950);
+}
+
+@utility pill-glass {
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  backdrop-filter: blur(8px);
 }
 
 /* A4 print layout, used to generate the Hajj guide PDF. */

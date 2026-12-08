@@ -1,9 +1,20 @@
+import type { ImageKey } from "./images";
+
 // Text from the J.S. Tours change list, section 9: an English translation of a Hajj al-Tamattu'
 // chart in Roman Urdu (Hanafi method). Keep wording unchanged unless J.S. Tours approves.
 
 export type Mark = "fard" | "wajib";
 export type GuideStep = { text: string; mark?: Mark; mark2?: { at: string; mark: Mark }; substeps?: GuideStep[] };
-export type GuideDay = { day: number; hijri: string; expected: string; title: string; steps: GuideStep[]; note?: string };
+export type GuideDay = {
+  day: number;
+  hijri: string;
+  expected: string;
+  title: string;
+  steps: GuideStep[];
+  note?: string;
+  /** Illustration from the image placement guide (web page only, not the PDF). */
+  image?: ImageKey;
+};
 
 export const guide = {
   title: "Your Hajj, day by day: the rites of Hajj al-Tamattu'",
@@ -29,6 +40,7 @@ export const guideDays: GuideDay[] = [
     hijri: "8 Dhul Hijjah",
     expected: "14 May 2027",
     title: "Ihram and Mina",
+    image: "minaTents",
     steps: [
       {
         mark: "fard",
@@ -44,6 +56,7 @@ export const guideDays: GuideDay[] = [
     hijri: "9 Dhul Hijjah",
     expected: "15 May 2027",
     title: "The Day of Arafah and Muzdalifah",
+    image: "arafat",
     steps: [
       { text: "After Fajr in Mina, leave for Arafat before Zuhr." },
       { text: "In Arafat, pray Zuhr and Asr and stay busy in dua." },

@@ -11,7 +11,8 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
-const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["400", "700"], display: "swap" });
+// Arabic is only used for decorative lines, so it must not be preloaded ahead of the page text (LCP).
+const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["400"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -62,7 +63,7 @@ const organizationLd = {
   description: site.description,
   url: site.url,
   logo: `${site.url}/images/logo.jpg`,
-  image: `${site.url}/images/kaaba.jpg`,
+  image: `${site.url}/images/ai/kaaba-portrait.jpg`,
   telephone: site.phone.e164,
   email: site.emails[0],
   taxID: site.gstin,

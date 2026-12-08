@@ -4,9 +4,9 @@ import { site } from "@/lib/site";
 
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} home`}>
+    <Link href="/" className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
       <span className="relative block size-10 shrink-0 sm:size-11 overflow-hidden rounded-full ring-2 ring-gold-500/60">
-        <Image src="/images/logo.jpg" alt="" fill sizes="44px" className="scale-110 object-cover" priority />
+        <Image src="/images/logo.jpg" alt="" fill sizes="44px" className="scale-110 object-cover" />
       </span>
       <span className="leading-tight">
         <span className={`block whitespace-nowrap text-[15px] font-bold tracking-wide ${tone === "light" ? "text-white" : "text-green-800"}`}>

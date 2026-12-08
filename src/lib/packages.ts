@@ -1,12 +1,25 @@
+import type { ImageKey } from "./images";
+
 export type HotelId = "fairmont" | "biltmore" | "makkah-tower" | "madina-hilton" | "aziziya" | "makkah-hotel";
+
+export type HotelPhoto = {
+  src: string;
+  alt: string;
+  /** Rights holder, shown as a caption. */
+  credit: string;
+  /** CSS object-position that keeps the building in frame when cropped. */
+  position: string;
+};
 
 export type Hotel = {
   id: HotelId;
   name: string;
   city: "Makkah" | "Madinah";
   summary: string;
-  image: string;
+  /** Official exterior photo; none for Aziziya until the building is confirmed. */
+  photo?: HotelPhoto;
 };
+
 
 export const hotels: Record<HotelId, Hotel> = {
   fairmont: {
@@ -14,42 +27,66 @@ export const hotels: Record<HotelId, Hotel> = {
     name: "Hotel Fairmont Makkah",
     city: "Makkah",
     summary: "In the Abraj Al Bait (Makkah Clock Tower) complex facing Masjid al-Haram.",
-    image: "/images/kaaba.jpg",
+    photo: {
+      src: "/images/hotels/10-fairmont-makkah-exterior.jpg",
+      alt: "The Makkah Clock Royal Tower, home of Hotel Fairmont Makkah, rising above Masjid al-Haram at sunset",
+      credit: "Fairmont Makkah Clock Royal Tower",
+      position: "50% 25%",
+    },
   },
   biltmore: {
     id: "biltmore",
     name: "Hotel Biltmore (formerly Oberoi), Madinah",
     city: "Madinah",
     summary: "Beside Masjid an-Nabawi.",
-    image: "/images/masjid-nabawi.jpg",
+    photo: {
+      src: "/images/hotels/14-biltmore-madinah-exterior.jpg",
+      alt: "The Biltmore hotel building beside the minarets and courtyard of Masjid an-Nabawi, Madinah, at dusk",
+      credit: "The Biltmore Al Madinah",
+      position: "70% 50%",
+    },
   },
   "makkah-hotel": {
     id: "makkah-hotel",
     name: "Makkah Hotel (formerly Makkah Hilton)",
     city: "Makkah",
     summary: "Your stay in Makkah before Hajj on Platinum 13.",
-    image: "/images/kaaba.jpg",
+    photo: {
+      src: "/images/hotels/11-makkah-hotel-exterior.jpg",
+      alt: "Exterior of Makkah Hotel behind the domes and minarets of Masjid al-Haram",
+      credit: "Makkah Hotel",
+      position: "50% 60%",
+    },
   },
   "makkah-tower": {
     id: "makkah-tower",
     name: "Hotel Makkah Tower (formerly Hilton)",
     city: "Makkah",
     summary: "Two weeks in Makkah after Hajj on Gold 30.",
-    image: "/images/kaaba.jpg",
+    photo: {
+      src: "/images/hotels/12-makkah-towers-exterior.jpg",
+      alt: "The fountain courtyard of Makkah Towers, looking towards Masjid al-Haram",
+      credit: "Makkah Towers",
+      position: "50% 50%",
+    },
   },
   "madina-hilton": {
     id: "madina-hilton",
     name: "Hotel Madina Hilton",
     city: "Madinah",
     summary: "Eight nights in Madinah on Gold 30.",
-    image: "/images/masjid-nabawi.jpg",
+    photo: {
+      src: "/images/hotels/13-madinah-hilton-exterior.jpg",
+      alt: "Exterior of Madinah Hilton at night, with a minaret of Masjid an-Nabawi in the distance",
+      credit: "Madinah Hilton",
+      position: "60% 50%",
+    },
   },
   aziziya: {
     id: "aziziya",
     name: "Aziziya Hotel",
     city: "Makkah",
     summary: "Before and after the 5 days of Hajj on Signature 20 and Gold 30. Rooms shared 4 or 5 to a room.",
-    image: "/images/kaaba.jpg",
   },
 };
 
@@ -97,7 +134,8 @@ export type HajjPackage = {
   return: string;
   aziziya: boolean;
   prices: Prices;
-  image: string;
+  /** Header and card image, from the image placement guide. */
+  image: ImageKey;
   cardText: string;
   h1: string;
   summary: string;
@@ -123,7 +161,7 @@ export const packages: HajjPackage[] = [
     return: "23 May 2027",
     aziziya: false,
     prices: { quad: 1500000, triple: 1650000, double: 2000000 },
-    image: "/images/kaaba.jpg",
+    image: "makkahClockTower",
     cardText:
       "13 to 14 days, 10 to 23 May. No Aziziya stay. Makkah Hotel before Hajj, Hotel Fairmont after, Hotel Biltmore in Madinah.",
     h1: "Platinum 13: Hajj 2027 in 13 days, with no Aziziya stay",
@@ -154,7 +192,7 @@ export const packages: HajjPackage[] = [
     return: "30 May 2027",
     aziziya: true,
     prices: { quad: 1125000, triple: 1225000, double: 1325000 },
-    image: "/images/masjid-nabawi.jpg",
+    image: "madinahCourtyard",
     cardText:
       "20 to 21 days, 10 to 30 May. Six nights at Hotel Fairmont in the Makkah Clock Tower and four at Hotel Biltmore beside Masjid an-Nabawi.",
     h1: "Signature 20: six nights at the Fairmont, four at the Biltmore",
@@ -185,7 +223,7 @@ export const packages: HajjPackage[] = [
     return: "13 June 2027",
     aziziya: true,
     prices: { quad: 1000000, triple: 1050000, double: 1100000 },
-    image: "/images/kaaba.jpg",
+    image: "kaabaDusk",
     cardText:
       "30 to 32 days, 10 May to 13 June. Two weeks at Hotel Makkah Tower and eight nights at Hotel Madina Hilton.",
     h1: "Gold 30: a longer stay in Makkah and Madinah",

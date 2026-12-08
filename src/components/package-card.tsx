@@ -1,11 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BedDouble, CalendarDays, Tent } from "lucide-react";
 import { WhatsAppButton, packageWhatsAppMessage } from "./cta";
+import { SiteImage } from "./site-image";
 import { hotels, type HajjPackage } from "@/lib/packages";
 import { inr } from "@/lib/site";
 
-export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; priority?: boolean }) {
+export function PackageCard({ pkg }: { pkg: HajjPackage }) {
   const href = `/hajj-packages-2027/${pkg.slug}`;
   const stayHotels = [...new Set(pkg.itinerary.flatMap((s) => (s.hotel && s.hotel !== "aziziya" ? [s.hotel] : [])))];
   return (
@@ -15,26 +15,23 @@ export function PackageCard({ pkg, priority = false }: { pkg: HajjPackage; prior
       }`}
     >
       <Link href={href} className="relative block aspect-[2/1] overflow-hidden sm:aspect-[16/10]" tabIndex={-1} aria-hidden="true">
-        <Image
-          src={pkg.image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover object-[50%_55%] transition duration-700 group-hover:scale-105"
-          priority={priority}
+        <SiteImage
+          name={pkg.image}
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 85vw"
+          className="transition duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-green-950/80 via-green-950/10 to-transparent" />
         {pkg.recommended && (
-          <span className="absolute left-4 top-4 rounded-full bg-gold-metal px-3 py-1 text-sm font-bold">Recommended</span>
+          <span className="pill pill-gold absolute left-4 top-4">Recommended</span>
         )}
-        <span className="absolute bottom-4 left-4 rounded-md bg-white/15 px-2.5 py-1 text-sm font-semibold text-white backdrop-blur">
+        <span className="pill pill-glass absolute bottom-4 left-4">
           {pkg.duration}
         </span>
       </Link>
 
       <div className="px-6 pt-6">
         <h3 className="text-2xl font-bold text-green-800">
-          <Link href={href} className="hover:underline">
+          <Link href={href} className="inline-flex min-h-11 items-center hover:underline">
             {pkg.name}
           </Link>
         </h3>

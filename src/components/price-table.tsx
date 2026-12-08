@@ -34,7 +34,7 @@ function PriceMatrix() {
           {packages.map((p) => (
             <tr key={p.slug} className={p.recommended ? "bg-gold-200/25" : ""}>
               <th scope="row" className="px-2.5 py-3">
-                <Link href={`/hajj-packages-2027/${p.slug}`} className="font-bold text-green-800 underline underline-offset-2">
+                <Link href={`/hajj-packages-2027/${p.slug}`} className="inline-flex min-h-11 items-center font-bold text-green-800 underline underline-offset-2">
                   {p.name}
                 </Link>
                 <span className="block text-[13px] font-normal text-muted">{p.duration}</span>
@@ -75,11 +75,11 @@ export function PriceTable({ compactOnMobile = false }: { compactOnMobile?: bool
               <th scope="col" className="w-[22%] px-5 py-4 font-semibold">&nbsp;</th>
               {packages.map((p) => (
                 <th key={p.slug} scope="col" className={`px-5 py-4 font-semibold ${p.recommended ? "bg-green-700" : ""}`}>
-                  <Link href={`/hajj-packages-2027/${p.slug}`} className="text-lg hover:underline">
+                  <Link href={`/hajj-packages-2027/${p.slug}`} className="inline-flex min-h-11 items-center text-lg hover:underline">
                     {p.name}
                   </Link>
                   {p.recommended && (
-                    <span className="ml-2 inline-block rounded-full bg-gold-metal px-2.5 py-0.5 align-middle text-sm font-bold">
+                    <span className="pill pill-gold ml-2 align-middle">
                       Recommended
                     </span>
                   )}

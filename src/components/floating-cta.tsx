@@ -28,7 +28,7 @@ export function FloatingCta() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#1f9d55] text-white"
+            className="flex h-12 items-center justify-center gap-2 rounded-lg bg-[#15803d] text-white"
           >
             <WhatsAppIcon className="size-4" /> WhatsApp
           </a>

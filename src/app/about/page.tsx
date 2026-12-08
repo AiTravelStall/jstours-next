@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { BadgeCheck, FileCheck2 } from "lucide-react";
 import { CtaBand } from "@/components/cta-band";
+import { InterestForm } from "@/components/lead-forms";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { PhotoGallery } from "@/components/testimonials";
 import { hasCertificate } from "@/lib/certificate";
 import { site } from "@/lib/site";
+import { officePhotos } from "@/lib/testimonials";
 
 export const metadata: Metadata = {
   title: "About Us: Serving Hujjaj since 2006",
@@ -22,7 +25,9 @@ const partners = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero crumbs={[{ name: "About", href: "/about" }]} eyebrow={site.tagline} title="Serving Hujjaj from Bangalore since 2006" />
+      <PageHero crumbs={[{ name: "About", href: "/about" }]} eyebrow={site.tagline} title="Serving Hujjaj from Bangalore since 2006"
+        image="pilgrimCare"
+      />
 
       <section className="py-14 lg:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
@@ -102,6 +107,28 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <PhotoGallery
+        title={
+          <>
+            Our <em>office</em> and team
+          </>
+        }
+        photos={officePhotos}
+      />
+
+      <section aria-labelledby="interest-title" className="bg-mint-50 py-14 lg:py-20">
+        <div className="container-x max-w-4xl">
+          <h2 id="interest-title" className="text-2xl font-bold text-green-900 sm:text-3xl">
+            Planning Hajj 2028 or Umrah?
+          </h2>
+          <p className="mt-2 text-[15px] text-muted lg:text-base">
+            Leave your WhatsApp number and we&apos;ll tell you as soon as dates and packages are announced.
+          </p>
+          <div className="mt-6">
+            <InterestForm />
+          </div>
+        </div>
+      </section>
       <CtaBand />
     </>
   );

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Info, Plane, Tent, X } from "lucide-react";
@@ -7,6 +6,7 @@ import { TrackPackageView } from "@/components/analytics";
 import { CallButton, WhatsAppButton, packageWhatsAppMessage } from "@/components/cta";
 import { CtaBand } from "@/components/cta-band";
 import { EnquiryButton } from "@/components/enquiry";
+import { HotelPhoto } from "@/components/hotel-photo";
 import { JsonLd } from "@/components/json-ld";
 import { PackageCard } from "@/components/package-card";
 import { PageHero } from "@/components/page-hero";
@@ -24,6 +24,7 @@ import {
   sharing,
   taxNote,
 } from "@/lib/packages";
+import { images } from "@/lib/images";
 import { inr, site } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -67,6 +68,7 @@ export default async function PackagePage({ params }: PageProps<"/hajj-packages-
         eyebrow={`Hajj 2027 · ${pkg.duration} · ${pkg.dates}${pkg.recommended ? " · Recommended" : ""}`}
         title={pkg.h1}
         intro={pkg.summary}
+        image={pkg.image}
       >
         <p className="mt-6 text-white/80">
           From <strong className="text-3xl font-bold text-gold-200">{inr(pkg.prices.quad)}</strong> per person (4 sharing),
@@ -179,8 +181,8 @@ export default async function PackagePage({ params }: PageProps<"/hajj-packages-
               {stayHotels.map((h) => (
                 <article key={h.id} className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
                   <div className="relative aspect-[16/10]">
-                    <Image src={h.image} alt={`${h.city}, where ${h.name} is`} fill sizes="(min-width: 640px) 380px, 100vw" className="object-cover" />
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-0.5 text-sm font-semibold text-green-800">
+                    <HotelPhoto hotel={h} sizes="(min-width: 640px) 380px, 100vw" />
+                    <span className="pill pill-gold absolute left-3 top-3">
                       {h.city}
                     </span>
                   </div>
@@ -318,7 +320,7 @@ export default async function PackagePage({ params }: PageProps<"/hajj-packages-
           name: `${pkg.name}: Hajj 2027 from Bangalore`,
           description: pkg.seoDescription,
           url: `${site.url}/hajj-packages-2027/${pkg.slug}`,
-          image: `${site.url}${pkg.image}`,
+          image: `${site.url}${images[pkg.image].src}`,
           touristType: "Hajj pilgrims",
           provider: { "@id": `${site.url}/#organization` },
           offers: {

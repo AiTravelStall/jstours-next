@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { GuideForm } from "@/components/lead-forms";
 import { PageHero } from "@/components/page-hero";
+import { SiteImage } from "@/components/site-image";
 import { guide, guideDays, type GuideStep, type Mark } from "@/lib/hajj-guide";
 import { site } from "@/lib/site";
 
@@ -134,6 +135,11 @@ export default function HajjGuidePage() {
                 Day {d.day}: {d.hijri}
                 <span className="block text-lg font-semibold text-muted sm:text-xl print:text-[12pt]">{d.title}</span>
               </h2>
+              {d.image && (
+                <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-2xl shadow-card print:hidden">
+                  <SiteImage name={d.image} sizes="(min-width: 768px) 720px, 100vw" />
+                </div>
+              )}
               <div className="mt-5 print:mt-2">
                 <Steps steps={d.steps} />
               </div>

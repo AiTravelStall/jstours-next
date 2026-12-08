@@ -18,12 +18,15 @@ import {
 import { CallButton, WhatsAppButton } from "@/components/cta";
 import { CtaBand } from "@/components/cta-band";
 import { Faq } from "@/components/faq";
+import { HotelPhoto } from "@/components/hotel-photo";
 import { GuideForm } from "@/components/lead-forms";
 import { JsonLd } from "@/components/json-ld";
 import { EightPointStar, StarPattern } from "@/components/ornaments";
 import { PackageCard } from "@/components/package-card";
 import { PriceTable } from "@/components/price-table";
 import { SectionHeading } from "@/components/section-heading";
+import { SiteImage } from "@/components/site-image";
+import { GroupPhotos, Testimonials } from "@/components/testimonials";
 import { hasCertificate } from "@/lib/certificate";
 import { homeFaqs } from "@/lib/faqs";
 import {
@@ -135,12 +138,17 @@ export default function Home() {
               Hajj 2027 from Bangalore, with a <span className="text-gold-gradient">Government-approved</span> Hajj Group
               Organiser
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+            {/* Phones get the two-line version so the main button stays in the first screen (design fix P3). */}
+            <p className="mt-4 text-base leading-relaxed text-white/85 md:hidden">
+              13, 20 and 30-day packages, VIP Zone 1 tents.{" "}
+              <strong className="text-white">From {inr(fromPrice)} per person</strong> + GST and TCS.
+            </p>
+            <p className="mt-5 hidden max-w-xl text-lg leading-relaxed text-white/85 md:block">
               Three packages of 13, 20 and 30 days. Saudi Airlines direct from Bengaluru to Jeddah on 10 May 2027, VIP
               &apos;A&apos; category tents in Mina Zone 1, and a group leader with over 20 years of Hajj experience.{" "}
               <strong className="text-white">From {inr(fromPrice)} per person</strong>, plus 5% GST and 2% TCS.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-7">
               <Link
                 href="/hajj-packages-2027"
                 className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-gold-metal px-6 py-3.5 text-[15px] font-semibold transition hover:brightness-105"
@@ -168,23 +176,10 @@ export default function Home() {
               لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ
             </p>
             <div className="relative mx-auto aspect-[4/5] w-full overflow-hidden arch border-[3px] border-gold-400 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] outline outline-1 outline-offset-8 outline-gold-500/40 md:ml-auto md:mr-0 md:w-[78%]">
-              <Image
-                src="/images/kaaba.jpg"
-                alt="The Holy Kaaba at Masjid al-Haram, Makkah"
-                fill
-                priority
-                sizes="(min-width: 1024px) 400px, (min-width: 768px) 78vw, 100vw"
-                className="object-cover"
-              />
+              <SiteImage name="kaabaPortrait" preload sizes="(min-width: 1024px) 400px, (min-width: 768px) 78vw, 272px" />
             </div>
             <div className="absolute bottom-[-1.5rem] left-0 hidden aspect-[3/4] w-[42%] overflow-hidden arch border-[5px] border-white shadow-2xl md:block">
-              <Image
-                src="/images/masjid-nabawi.jpg"
-                alt="Masjid an-Nabawi, the Prophet's Mosque in Madinah"
-                fill
-                sizes="220px"
-                className="object-cover"
-              />
+              <SiteImage name="greenDomePortrait" sizes="220px" />
             </div>
           </div>
         </div>
@@ -375,8 +370,8 @@ export default function Home() {
             {[hotels.fairmont, hotels.biltmore].map((h) => (
               <article key={h.id} className="overflow-hidden rounded-2xl bg-green-950/40 ring-1 ring-gold-500/25">
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={h.image} alt={`${h.city}: near ${h.name}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                  <span className="absolute left-4 top-4 rounded-full bg-gold-metal px-3 py-1 text-sm font-bold">{h.city}</span>
+                  <HotelPhoto hotel={h} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <span className="pill pill-gold absolute left-4 top-4">{h.city}</span>
                 </div>
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{h.name}</h3>
@@ -415,7 +410,10 @@ export default function Home() {
               }
               intro="From the tents of Mina to the plains of Arafat, our group leader stays with you through every rite."
             />
-            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-gold-400 bg-gold-200/30 p-4 sm:mt-8 sm:p-5">
+            <div className="relative mt-8 hidden aspect-[16/9] overflow-hidden rounded-2xl shadow-card md:block">
+              <SiteImage name="minaTents" sizes="(min-width: 1024px) 520px, 100vw" />
+            </div>
+            <div className="mt-6 flex items-center gap-4 rounded-2xl border border-gold-400 bg-gold-200/30 p-4 sm:p-5">
               <Tent className="size-10 shrink-0 text-gold-600" />
               <p className="text-[15px] font-semibold text-green-900">VIP &apos;A&apos; category tents in Mina Zone 1 on every package.</p>
             </div>
@@ -490,6 +488,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Testimonials />
+      <GroupPhotos />
 
       {/* HOW TO BOOK */}
       <section className="bg-ivory py-14 lg:py-24">
