@@ -4,7 +4,7 @@ export const site = {
   tagline: "Haj, Umrah & Ziyarat",
   url: "https://www.jstours.com",
   description:
-    "Govt. approved Hajj Group Organiser since 2006. Hajj 2027 packages of 13, 20 and 30 days with Fairmont Makkah, Biltmore Madinah and VIP Zone 1 tents. From ₹10,00,000.",
+    "Govt. approved HGO since 2006. Hajj 2027 packages of 13, 20 and 30 days with Fairmont Makkah, Biltmore (Ex-Oberoi) Madinah and VIP Zone 1 tents. From ₹10,00,000.",
   hajjYear: "2027",
   hijriYear: "1448",
   servingSince: "2006",

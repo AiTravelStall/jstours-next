@@ -37,7 +37,7 @@ export function Header() {
       </div>
 
       <div className={`border-b bg-white/95 backdrop-blur transition-shadow ${scrolled ? "border-line shadow-sm" : "border-transparent"}`}>
-        <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-[72px]">
+        <div className="container-x flex h-16 items-center justify-between gap-2 min-[360px]:gap-4 lg:h-[72px]">
           <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -81,7 +81,7 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 min-[360px]:gap-2">
             <span className="hidden md:block">
               <WhatsAppButton>WhatsApp</WhatsAppButton>
             </span>

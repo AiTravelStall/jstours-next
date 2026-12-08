@@ -35,7 +35,13 @@ export function HotelPhoto({ hotel, sizes }: { hotel: Hotel; sizes: string }) {
       <span className="absolute bottom-2 right-2 rounded bg-black/55 px-2 py-0.5 text-sm text-white/90">
         Photo:{" "}
         {hotel.photo.creditUrl ? (
-          <a href={hotel.photo.creditUrl} target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2">
+          <a
+            href={hotel.photo.creditUrl}
+            target="_blank"
+            rel="noopener noreferrer license"
+            // Taller tap area (44px) without changing the caption's size.
+            className="-my-3 inline-block py-3 underline underline-offset-2"
+          >
             {hotel.photo.credit}
           </a>
         ) : (

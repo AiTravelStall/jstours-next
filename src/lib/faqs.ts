@@ -7,11 +7,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which package should I choose?",
-    a: "Signature 20 gives you six nights at Hotel Fairmont Makkah and four at Hotel Biltmore Madinah, and suits most families. Platinum 13 is the shortest, with no Aziziya stay. Gold 30 gives you the longest time in Makkah and Madinah.",
+    a: "Signature 20 gives you six nights at Hotel Fairmont Makkah and four at Hotel Biltmore (Ex-Oberoi) Madinah, and suits most families. Platinum 13 is the shortest, with no Aziziya stay. Gold 30 gives you the longest time in Makkah and Madinah.",
   },
   {
     q: "Which hotels does each package use?",
-    a: "Platinum 13: Makkah Hotel (formerly Makkah Hilton), Hotel Fairmont Makkah, Hotel Biltmore Madinah. Signature 20: Aziziya Hotel, Hotel Fairmont Makkah, Hotel Biltmore Madinah. Gold 30: Aziziya Hotel, Hotel Makkah Tower, Hotel Madina Hilton.",
+    a: "Platinum 13: Makkah Hotel (formerly Makkah Hilton), Hotel Fairmont Makkah, Hotel Biltmore (Ex-Oberoi) Madinah. Signature 20: Aziziya Hotel, Hotel Fairmont Makkah, Hotel Biltmore (Ex-Oberoi) Madinah. Gold 30: Aziziya Hotel, Hotel Makkah Tower, Hotel Madina Hilton.",
   },
   {
     q: "How many people share a room in Aziziya?",

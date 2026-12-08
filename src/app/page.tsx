@@ -50,15 +50,15 @@ export const metadata: Metadata = {
 const stats = [
   { value: "Since 2006", label: "Serving Hujjaj" },
   { value: "Govt. approved HGO", label: `Reg. No. ${site.registration.short}` },
-  { value: "Fairmont & Biltmore", label: "Makkah and Madinah" },
+  { value: "Fairmont & Biltmore (Ex-Oberoi)", label: "Makkah and Madinah" },
   { value: "VIP 'A' tents", label: "Mina Zone 1" },
 ];
 
 const reasons = [
   {
     icon: Building2,
-    title: "Fairmont Makkah and Biltmore Madinah.",
-    text: "Hotel Fairmont sits in the Makkah Clock Tower, facing Masjid al-Haram. Hotel Biltmore (formerly Oberoi) stands beside Masjid an-Nabawi.",
+    title: "Fairmont Makkah and Biltmore (Ex-Oberoi) Madinah.",
+    text: "Hotel Fairmont sits in the Makkah Clock Tower, facing Masjid al-Haram. Hotel Biltmore (Ex-Oberoi) stands beside Masjid an-Nabawi.",
   },
   { icon: Tent, title: "VIP tents in Mina.", text: "'A' category tents in Zone 1 for the 5 days of Hajj, on every package." },
   {
@@ -87,7 +87,7 @@ const concerns: { q: string; a: string; certificate?: boolean; guide?: boolean }
   },
   {
     q: "My parents struggle to walk far",
-    a: "A doctor travels with the group. Rooms near the lift on request. The Fairmont faces the Haram, and the Biltmore stands beside Masjid an-Nabawi.",
+    a: "A doctor travels with the group. Rooms near the lift on request. The Fairmont faces the Haram, and the Biltmore (Ex-Oberoi) stands beside Masjid an-Nabawi.",
   },
   {
     q: "Will there be hidden costs?",
@@ -249,13 +249,13 @@ export default function Home() {
             </div>
           </div>
           {/* The announcement artwork has its own frame, so it is shown whole, without a second border. */}
-          <div className="hidden md:block">
+          <div className="mx-auto w-full max-w-xl lg:max-w-none">
             <Image
               src="/images/hgo-hajj-2027-announcement-home.jpg"
               alt="Alhamdulillah: J.S. Tours & Travels, Eligible Hajj Group Organiser (HGO) for Hajj 2027, approved by the Ministry of Minority Affairs, Govt. of India. Hajj 2027 bookings open."
               width={1448}
               height={1086}
-              sizes="(min-width: 1024px) 560px, 50vw"
+              sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, 100vw"
               className="h-auto w-full rounded-2xl shadow-card"
             />
           </div>

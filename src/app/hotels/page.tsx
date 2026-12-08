@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Hajj 2027 Hotels in Makkah and Madinah",
   description:
-    "Hotel Fairmont Makkah in the Clock Tower facing the Haram, Hotel Biltmore beside Masjid an-Nabawi, and every hotel on our Hajj 2027 packages.",
+    "Hotel Fairmont Makkah in the Clock Tower facing the Haram, Hotel Biltmore (Ex-Oberoi) beside Masjid an-Nabawi, and every hotel on our Hajj 2027 packages.",
   alternates: { canonical: "/hotels" },
 };
 
@@ -24,7 +24,7 @@ export default function HotelsPage() {
         crumbs={[{ name: "Hotels", href: "/hotels" }]}
         eyebrow="Hajj 2027 · Makkah and Madinah"
         title="Our Hajj 2027 hotels in Makkah and Madinah"
-        intro="Platinum 13 and Signature 20 stay at Hotel Fairmont Makkah, in the Makkah Clock Tower facing Masjid al-Haram, and Hotel Biltmore (formerly Oberoi) beside Masjid an-Nabawi. Gold 30 stays at Hotel Makkah Tower and Hotel Madina Hilton."
+        intro="Platinum 13 and Signature 20 stay at Hotel Fairmont Makkah, in the Makkah Clock Tower facing Masjid al-Haram, and Hotel Biltmore (Ex-Oberoi) beside Masjid an-Nabawi. Gold 30 stays at Hotel Makkah Tower and Hotel Madina Hilton."
       />
 
       <nav aria-label="Hotels on this page" className="border-b border-line bg-mint-50">

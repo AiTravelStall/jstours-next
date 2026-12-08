@@ -55,14 +55,14 @@ export default function AboutPage() {
               </a>
             )}
           </div>
-          <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border-[3px] border-green-600/50 p-2 shadow-card">
+          <div className="mx-auto w-full max-w-xl lg:max-w-none">
             <Image
-              src="/images/hgo-hajj-2027-announcement.jpg"
-              alt="Announcement: J.S. Tours & Travels selected as Eligible Hajj Group Organiser for Haj 2027 by the Ministry of Minority Affairs, Govt. of India"
-              width={1024}
-              height={1536}
-              sizes="(min-width: 1024px) 448px, 100vw"
-              className="h-auto w-full rounded-xl"
+              src="/images/hgo-hajj-2027-announcement-home.jpg"
+              alt="Alhamdulillah: J.S. Tours & Travels, Eligible Hajj Group Organiser (HGO) for Hajj 2027, approved by the Ministry of Minority Affairs, Govt. of India. Hajj 2027 bookings open."
+              width={1448}
+              height={1086}
+              sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, 100vw"
+              className="h-auto w-full rounded-2xl shadow-card"
             />
           </div>
         </div>

@@ -10,7 +10,7 @@ import { inr, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hajj Packages 2027 Prices from Bangalore",
-  description: `Platinum 13, Signature 20 and Gold 30 from Bangalore: Fairmont Makkah, Biltmore Madinah, VIP Zone 1 tents. From ${inr(fromPrice)} per person + GST and TCS.`,
+  description: `Platinum 13, Signature 20 and Gold 30 from Bangalore: Fairmont Makkah, Biltmore (Ex-Oberoi) Madinah, VIP Zone 1 tents. From ${inr(fromPrice)} per person + GST and TCS.`,
   alternates: { canonical: "/hajj-packages-2027" },
 };
 
