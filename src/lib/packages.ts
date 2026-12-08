@@ -9,6 +9,10 @@ export type HotelPhoto = {
   credit: string;
   /** CSS object-position that keeps the building in frame when cropped. */
   position: string;
+  /** Licence page for openly licensed photos, linked from the credit. */
+  creditUrl?: string;
+  /** Shown on the photo when it shows the area rather than the hotel itself. */
+  note?: string;
 };
 
 export type Hotel = {
@@ -16,7 +20,7 @@ export type Hotel = {
   name: string;
   city: "Makkah" | "Madinah";
   summary: string;
-  /** Official exterior photo; none for Aziziya until the building is confirmed. */
+  /** Official exterior photo (Aziziya: a licensed photo of the area until the building is confirmed). */
   photo?: HotelPhoto;
 };
 
@@ -87,6 +91,14 @@ export const hotels: Record<HotelId, Hotel> = {
     name: "Aziziya Hotel",
     city: "Makkah",
     summary: "Before and after the 5 days of Hajj on Signature 20 and Gold 30. Rooms shared 4 or 5 to a room.",
+    photo: {
+      src: "/images/hotels/15-aziziya-district.jpg",
+      alt: "A street in Al Aziziyah, Makkah, lined with hotel towers and palm trees",
+      credit: "Adeeb Atwan, CC BY 3.0",
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Al_Aziziyah,_Mecca_Saudi_Arabia_-_panoramio_(1).jpg",
+      position: "50% 45%",
+      note: "Aziziya area · building to be confirmed",
+    },
   },
 };
 
