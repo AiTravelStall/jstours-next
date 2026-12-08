@@ -248,16 +248,16 @@ export default function Home() {
               <WhatsAppButton />
             </div>
           </div>
-          <div className="relative hidden overflow-hidden rounded-2xl border-[3px] border-green-600/60 p-2 md:block">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="/images/hgo-hajj-2027-announcement.jpg"
-                alt="J.S. Tours & Travels selected as Eligible Hajj Group Organiser for Haj 2027 by the Ministry of Minority Affairs, Govt. of India"
-                fill
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover object-top"
-              />
-            </div>
+          {/* The announcement artwork has its own frame, so it is shown whole, without a second border. */}
+          <div className="hidden md:block">
+            <Image
+              src="/images/hgo-hajj-2027-announcement-home.jpg"
+              alt="Alhamdulillah: J.S. Tours & Travels, Eligible Hajj Group Organiser (HGO) for Hajj 2027, approved by the Ministry of Minority Affairs, Govt. of India. Hajj 2027 bookings open."
+              width={1448}
+              height={1086}
+              sizes="(min-width: 1024px) 560px, 50vw"
+              className="h-auto w-full rounded-2xl shadow-card"
+            />
           </div>
         </div>
       </section>
